@@ -1,0 +1,39 @@
+prueba_agregar_lifp.py
+
+== A. veredictos con numeros plantados ==
+real por encima de los 80: MN9 SOSTENIDA                               PASA 
+J real 0.40 contra nulos <= 0.1: CONJUNTO SOSTENIDA                    PASA 
+GANA con J 0.40: d=+0.068 SOSTENIDA                                    PASA d=+0.0680
+r_MN9 real = 0: MN9 REFUTADA aunque los nulos sean bajos               PASA 
+5 SHUF_G iguales o mayores: MN9 REFUTADA                               PASA {'SHUF_W': 0, 'SHUF_G': 5}
+3 SHUF_G mayores: MN9 SIN_DECIDIR                                      PASA {'SHUF_W': 0, 'SHUF_G': 3}
+39 nulos SHUF_W: MN9 INCOMPLETO                                        PASA 
+controles en rojo: las tres NO_MEDIDO                                  PASA 
+GANA con J 0.35 (d=+0.018): SIN_DECIDIR                                PASA 
+GANA con J 0.30: REFUTADA                                              PASA 
+GANA con J igual al de UMB (d=0): REFUTADA                             PASA 
+lectura: MN9 REFUTADA con r=0 nombra que no se enciende                PASA 
+
+== B. controles: cada uno puede dar rojo ==
+todo en regla: ok                                                      PASA 
+CALIB_REAL en rojo apaga todo                                          PASA 
+CTRL_UMB051 en rojo apaga todo                                         PASA 
+CTRL_TASA049 en rojo apaga todo                                        PASA 
+CTRL_DISTINTA en rojo apaga todo                                       PASA 
+J_COHERENTE en rojo apaga todo                                         PASA 
+md5 del parquet distinto en un nulo: PIN FALLA                         PASA 
+md5 del parquet distinto en el real: PIN FALLA                         PASA 
+
+== C. punta a punta sobre un conectoma sintetico ==
+el real corre                                                          PASA 
+SHUF_W: 40 nulos corren                                                PASA 
+SHUF_G: 40 nulos corren                                                PASA 
+el agregador corre (exit 0)                                            PASA 
+sobre un sintetico los controles fallan y todo queda NO_MEDIDO (control negativo del agregador) PASA 
+el sintetico tiene 40 + 40 nulos leidos                                PASA 
+J_COHERENTE da PASA (el J del instrumento y el del agregador coinciden) PASA 
+con pin y controles forzados en verde, decide (no NO_MEDIDO)           PASA REFUTADA
+el log lleva el veredicto y la lectura                                 PASA 
+
+RESUMEN: TODO COMO SE ESPERABA
+EXIT_PRUEBA_AGREGAR=0

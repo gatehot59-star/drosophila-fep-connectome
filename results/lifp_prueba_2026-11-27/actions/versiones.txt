@@ -1,0 +1,13 @@
+numpy==2.5.3
+pandas==3.0.5
+pyarrow==25.0.1
+python-dateutil==4.0.0
+scipy==1.18.1
+tzdata==2026.6
+blob liq_entera f75bed890c5c0a50055607c376d2e786ac1431b3
+blob umb_entera a2825421a41ee6fc7dfaadb424e5d8f23e434942
+blob lifp_entera c8b0f8ada2783563fee2e9af3f378eec34cc2b12
+blob agregar_mosca_entera 5c180275b858c012271adc2b2db2da72d71555ee
+blob agregar_lifp 4d37318caf463bc54cd665db5c64cebf55a698bf
+blob prueba_lifp 186356e30c4a0bf0142f0d01b7aa2568c7c30521
+blob prueba_agregar_lifp eb147708389607ad5191ba284bfdd3692899451e

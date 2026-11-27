@@ -1,0 +1,3 @@
+cf8a788b3261d4d0d0b46074fbe9ffec  prueba_agregar_lifp.log
+810bf89060a5f2399badaf5cc458ed7d  prueba_lifp.log
+761cadebb0fd55f169767d67bd78625a  versiones.txt

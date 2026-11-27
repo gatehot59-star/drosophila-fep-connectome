@@ -1,0 +1,64 @@
+== prueba_lifp.py :: numpy=2.5.3 ==
+
+== A. la celda ==
+celda real: bajo_theta_sin_espiga                          PASA 
+celda real: sobre_theta_espiga_repetida                    PASA 
+celda real: espiga_primera_en_paso_3                       PASA 
+celda real: periodo_5_con_refractario                      PASA 
+celda real: sin_espigas_consecutivas                       PASA 
+celda real: v_cero_tras_espiga                             PASA 
+celda real: dos_subumbral_seguidas_suman                   PASA 
+celda real: dos_subumbral_espaciadas_no_suman              PASA 
+celda real: g3_excitatoria_espiga                          PASA 
+celda real: g3_inhibitoria_no_espiga                       PASA 
+celda real: g3_peso_chico_no_espiga                        PASA 
+celda real: g3_theta_enorme_todo_cero                      PASA 
+celda real: determinista                                   PASA 
+celda real: c_en_0_1                                       PASA 
+
+== B. mutantes: la parte A tiene que ponerse roja ==
+mutante sin_refractario              detectado             PASA rojos: periodo_5_con_refractario
+mutante sin_reinicio_ni_refractario  detectado             PASA rojos: periodo_5_con_refractario,sin_espigas_consecutivas,v_cero_tras_espiga
+mutante theta_ignorado               detectado             PASA rojos: bajo_theta_sin_espiga,espiga_primera_en_paso_3,periodo_5_con_refractario,dos_subumbral_seguidas_suman
+mutante sin_fuga                     detectado             PASA rojos: bajo_theta_sin_espiga,espiga_primera_en_paso_3,periodo_5_con_refractario,dos_subumbral_espaciadas_no_suman
+mutante umbral_en_cero               detectado             PASA rojos: bajo_theta_sin_espiga,espiga_primera_en_paso_3,periodo_5_con_refractario,dos_subumbral_seguidas_suman
+mutante signo_de_W_invertido detectado                     PASA rojos: g3_excitatoria_espiga,g3_inhibitoria_no_espiga
+HALLAZGO mutante sin_reinicio es EQUIVALENTE               PASA (mismas espigas y mismo r: con refractario de 1 paso v=0 durante el refractario, el reinicio es redundante; solo cambia el v registrado en el paso de la espiga)
+hallazgo sin_reinicio equivalente (si deja de serlo, revisar) PASA 
+comparador: UMB contra si misma da J = 1 y dif = 0         PASA 
+LIFP != UMB en un grafo aleatorio (dif max > 0)            PASA dif=0.5
+calibrar con LIFP devuelve activas <= objetivo             PASA theta=0.07068 activas=40 estado=OK
+
+== C. de punta a punta sobre un conectoma sintetico (--sin-pin) ==
+modo real corre (exit 0)                                   PASA 
+== lifp_entera.py :: H_LIFPROPIO, brazo LIFP (sello 2dc6359) SIN-PIN ==
+ENTORNO python=3.12.16 numpy=2.5.3 scipy=1.18.1 maquina=runnervm0hi8g
+PIN conn=80eb87c4f45402f2c256dae5d1bf5ed3 annot=ac5a59313b845f70fc97a486fe4d8c50 comp=b3f53a6abaf0e9cbfbfc0fd7d72a0d49 lif=a19e4392312eb0a63386adb739c78b48 -> False
+GRAFO neuronas=2999 aristas=60025 mapeo_ok=True | 0.0 s
+ESTIMULO azucar=20 mn9_indice=2998 K=15 N_OBJ=321
+RADIO crudo=15.067210 -> 0.90 | 0.1 s
+CALIB theta=0.0737547874 activas=319 estado=OK probados=26 | 0.4 s
+LIFP mn9=0.5 rango_mn9=1 J=0.000000 lat_mn9=4
+CTRL_UMB051 mn9=0.44082346158490165 (esperado 0.00014508600398914338) J=0 (esperado 0.33195020746887965) -> FALLA | 0.0 s
+CTRL_TASA049 J=0.0000000000 (esperado 0.3659574468) -> FALLA
+CTRL_DISTINTA J(LIFP,UMB)=0.250000 max|r_LIFP - r_UMB|=0.340789 -> PASA
+CALIB_REAL estado=OK -> PASA
+CONTROLES ALGUNO FALLA: todo queda NO_MEDIDO
+JSON lifp_real.json md5=0465b979a8eadbe4fbe8ee709765d6a2
+FIN segundos=0.6
+
+CTRL_UMB051 da FALLA en grafo inventado (el control discrimina) PASA 
+CTRL_TASA049 da FALLA en grafo inventado (el control discrimina) PASA 
+CTRL_DISTINTA da PASA (LIFP no es UMB)                     PASA J=0.2500 dmax=0.341
+calibracion llega a estado OK o FUERA con theta > 0        PASA estado=OK theta=0.0737548 activas=319
+modo nulos SHUF_W corre (exit 0)                           PASA 
+nulos SHUF_W: theta fijo = theta del real                  PASA 
+nulos SHUF_W: 2 nulos con mn9/activas/J                    PASA 
+modo nulos SHUF_G corre (exit 0)                           PASA 
+nulos SHUF_G: theta fijo = theta del real                  PASA 
+nulos SHUF_G: 2 nulos con mn9/activas/J                    PASA 
+sin --sin-pin el pin aborta (exit 3)                       PASA exit=3
+modo humo corre y se marca                                 PASA 
+
+RESUMEN: TODO COMO SE ESPERABA
+EXIT_PRUEBA_LIFP=0
