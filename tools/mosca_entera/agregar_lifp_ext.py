@@ -4,13 +4,13 @@
 --dir        salida de lifp_ext.py: ext_r09_SHUF_{W,G}_k*.json y ext_azar_*.json
 --correr-dir salida del CORRER del sello 2dc6359 (lifp_real.json y lifp_SHUF_*_k*.json con el factor del real)
 Reusa banda_nulos de agregar_mosca_entera.py (blob 5c180275), la misma funcion que decidio la 049, la 051 y el CORRER.
-Controles (si alguno falla, los dos veredictos quedan NO_MEDIDO):
-  PIN             md5 de datos de cada trabajo contra los pineados
-  CONTROLES_REAL  los cuatro controles del real del CORRER, todos True
-  R09_COMPLETO    40 nulos de cada familia, cada uno con su radio crudo propio
-  R09_DISTINTO_G1 el vector de activas de R09 no es identico al del CORRER (si lo fuera, seria la misma funcion)
-  AZAR_LIMPIO     ningun estimulo contiene azucar ni MN9
-  AZAR_CALIB      al menos 15 de las 20 semillas (1000 a 1019) con calibracion OK, y las 20 presentes
+Controles (si alguno de LA LECTURA falla, esa lectura queda NO_MEDIDO; la otra no se toca):
+  PIN             md5 de datos de cada trabajo contra los pineados                        (las dos)
+  CONTROLES_REAL  los cuatro controles del real del CORRER, todos True                     (las dos)
+  R09_COMPLETO    40 nulos de cada familia, cada uno con su radio crudo propio              (R09)
+  R09_DISTINTO_G1 el vector de activas de R09 no es identico al del CORRER (si lo fuera, seria la misma funcion)  (R09)
+  AZAR_LIMPIO     ningun estimulo contiene azucar ni MN9                                    (AZAR)
+  AZAR_CALIB      al menos 15 de las 20 semillas (1000 a 1019) con calibracion OK, y las 20 presentes   (AZAR)
 Veredictos:
   R09_MN9   banda_nulos(r_MN9 real, 40+40 nulos R09, con signo): SOSTENIDA / REFUTADA / SIN_DECIDIR / INCOMPLETO
   AZAR      n_arriba = semillas OK con 1 <= rango_mn9 <= 10: <= 1 SOSTENIDA (especifico del azucar); >= 5 REFUTADA; resto SIN_DECIDIR
@@ -65,15 +65,18 @@ def veredicto_azar(sem):
 
 
 def lectura(r09, azar):
-    if "NO_MEDIDO" in (r09, azar):
-        return "sin lectura: un control fallo"
-    if r09 == "SOSTENIDA" and azar == "SOSTENIDA":
+    if r09 == "NO_MEDIDO":
+        return "sin lectura: un control de R09 fallo"
+    if r09 != "SOSTENIDA":
+        return ("el SOSTENIDA del CORRER era ganancia concentrada en lazos, no ruteo (R09 no lo sostiene): cae la lectura "
+                "'cableado especifico'; queda el resultado J = 0,81 de la celda con espiga")
+    if azar == "NO_MEDIDO":
+        return "a igual ganancia el real gana; la especificidad al azucar no se midio"
+    if azar == "SOSTENIDA":
         return "el cableado real lleva el azucar a MN9 con celda de espiga, a igual ganancia y especifico al estimulo: resultado fuerte"
-    if r09 == "SOSTENIDA":
-        return "a igual ganancia el real gana, pero MN9 es un sumidero generico del real: ruteo si, especificidad al azucar no" \
-            if azar == "REFUTADA" else "a igual ganancia el real gana; la especificidad al azucar queda sin decidir"
-    return ("el SOSTENIDA del CORRER era ganancia concentrada en lazos, no ruteo (R09 no lo sostiene): cae la lectura "
-            "'cableado especifico'; queda el resultado J = 0,81 de la celda con espiga")
+    if azar == "REFUTADA":
+        return "a igual ganancia el real gana, pero MN9 es un sumidero generico del real: ruteo si, especificidad al azucar no"
+    return "a igual ganancia el real gana; la especificidad al azucar queda sin decidir"
 
 
 def main():
@@ -124,16 +127,23 @@ def main():
          "AZAR_CALIB": sorted(sem) == SEMILLAS and sum(1 for v in sem.values() if v["estado"] == "OK") >= MIN_OK}
     for k, v in c.items():
         pr("CONTROL %s %s" % (k, "PASA" if v else "FALLA"), log)
-    ok = all(c.values())
-    if ok:
+    # controles POR LECTURA (sello 1a4074b3: cada lectura lista los suyos); un control de AZAR no apaga R09 ni al reves
+    base = ("PIN", "CONTROLES_REAL")
+    ok_r09 = all(c[k] for k in base + ("R09_COMPLETO", "R09_DISTINTO_G1"))
+    ok_az = all(c[k] for k in base + ("AZAR_LIMPIO", "AZAR_CALIB"))
+    if ok_r09:
         r09, ge = ag.banda_nulos(mn9_real, {t: [v["mn9"] for v in nul[t].values()] for t in nul}, True)
-        az, n_ok, n_arr = veredicto_azar(sem)
         pr("VEREDICTO H_LIFP_R09_MN9 %s nulos_ge=%s" % (r09, ge), log)
+    else:
+        r09 = "NO_MEDIDO"
+        pr("VEREDICTO H_LIFP_R09_MN9 NO_MEDIDO (un control de R09 fallo)", log)
+    if ok_az:
+        az, n_ok, n_arr = veredicto_azar(sem)
         pr("VEREDICTO H_LIFP_AZAR %s n_ok=%d n_arriba=%d (SOSTENIDA <= 1, REFUTADA >= 5)" % (az, n_ok, n_arr), log)
     else:
-        r09 = az = "NO_MEDIDO"
-        pr("VEREDICTO H_LIFP_R09_MN9 NO_MEDIDO (un control fallo)", log)
-        pr("VEREDICTO H_LIFP_AZAR NO_MEDIDO (un control fallo)", log)
+        az = "NO_MEDIDO"
+        n_ok = sum(1 for v in sem.values() if v["estado"] == "OK")
+        pr("VEREDICTO H_LIFP_AZAR NO_MEDIDO (un control de AZAR fallo; calibraciones OK: %d de %d)" % (n_ok, len(sem)), log)
     pr("LECTURA %s" % lectura(r09, az), log)
     json.dump({"controles": c, "R09_MN9": r09, "AZAR": az}, open(os.path.join(a.dir, "agregado_lifp_ext.json"), "w"),
               indent=1)

@@ -1,0 +1,43 @@
+name: lifp-ext-reagregar
+# Re-agrega, con agregar_lifp_ext.py corregido (controles por lectura), los ext_*.json YA commiteados por lifp-ext (commit 99a70dbf).
+# No mide nada nuevo. Se dispara al pushear results/lifp_ext_2026-11-27/REAGREGAR.
+on:
+  push:
+    branches: ["titan/mosca-entera-2026-10-15"]
+    paths: ["results/lifp_ext_2026-11-27/REAGREGAR"]
+permissions:
+  contents: write
+env:
+  DEPS: numpy==2.5.3 pandas==3.0.5 scipy==1.18.1 pyarrow==25.0.1
+jobs:
+  reagregar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: re-agregar y commitear
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pip install $DEPS
+          W=/tmp/todo
+          mkdir -p "$W"
+          cp results/lifp_ext_2026-11-27/actions_correr/ext_*.json "$W"/
+          D=results/lifp_ext_2026-11-27/reagregado
+          mkdir -p "$D"
+          echo "blob agregar_lifp_ext $(git hash-object tools/mosca_entera/agregar_lifp_ext.py)" > "$D"/versiones.txt
+          set +e
+          python tools/mosca_entera/agregar_lifp_ext.py --dir "$W" --correr-dir results/lifp_correr_2026-11-27/actions_correr 2>&1 | tee "$D"/agregar_stdout.log
+          RC=${PIPESTATUS[0]}
+          set -e
+          echo "EXIT_AGREGAR=$RC" >> "$D"/agregar_stdout.log
+          cp "$W"/agregado_lifp_ext.json "$W"/agregado_lifp_ext.log "$D"/ 2>/dev/null || true
+          (cd "$D" && rm -f MD5SUMS.txt && md5sum * > MD5SUMS.txt)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add "$D"
+          git commit -m "medicion(LIFP): R09 y AZAR re-agregados con controles por lectura, aplicado en Actions" || echo nada_que_commitear
+          git pull --rebase origin titan/mosca-entera-2026-10-15 || true
+          git push origin HEAD:titan/mosca-entera-2026-10-15
