@@ -1,0 +1,42 @@
+name: lifp-prueba
+# Prueba del instrumento LIFP y de su agregador contra los modulos REALES de la rama (el sandbox uso un shim del agregador).
+# Solo se dispara al pushear results/lifp_prueba_2026-11-27/PRUEBA en esta rama. Commitea su propia salida cruda.
+on:
+  push:
+    branches: ["titan/mosca-entera-2026-10-15"]
+    paths: ["results/lifp_prueba_2026-11-27/PRUEBA"]
+permissions:
+  contents: write
+env:
+  DEPS: numpy==2.5.3 pandas==3.0.5 scipy==1.18.1 pyarrow==25.0.1
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: correr las dos pruebas y commitear lo crudo
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pip install $DEPS
+          D=results/lifp_prueba_2026-11-27/actions
+          mkdir -p "$D"
+          python -m pip freeze > "$D"/versiones.txt
+          for f in liq_entera umb_entera lifp_entera agregar_mosca_entera agregar_lifp prueba_lifp prueba_agregar_lifp; do echo "blob $f $(git hash-object tools/mosca_entera/$f.py)" >> "$D"/versiones.txt; done
+          set +e
+          python tools/mosca_entera/prueba_lifp.py 2>&1 | tee "$D"/prueba_lifp.log
+          echo "EXIT_PRUEBA_LIFP=${PIPESTATUS[0]}" >> "$D"/prueba_lifp.log
+          python tools/mosca_entera/prueba_agregar_lifp.py 2>&1 | tee "$D"/prueba_agregar_lifp.log
+          echo "EXIT_PRUEBA_AGREGAR=${PIPESTATUS[0]}" >> "$D"/prueba_agregar_lifp.log
+          set -e
+          (cd "$D" && rm -f MD5SUMS.txt && md5sum * > MD5SUMS.txt)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add "$D"
+          git commit -m "prueba(LIFP): salida cruda de prueba_lifp y prueba_agregar_lifp en Actions" || echo nada_que_commitear
+          git pull --rebase origin titan/mosca-entera-2026-10-15 || true
+          git push origin HEAD:titan/mosca-entera-2026-10-15
