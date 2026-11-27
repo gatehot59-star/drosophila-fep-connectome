@@ -1,0 +1,33 @@
+== agregar_lifp_ext.py :: H_LIFP_R09 y H_LIFP_AZAR (sello 1a4074b3) ==
+REAL (CORRER) mn9=0.5 rango=1 theta=0.00674575567
+R09 SHUF_W n=40 mn9_max=0.5 activas_mediana=108037 J_max=0.0031 desbocados=40 (CORRER G1 activas mediana=15)
+R09 SHUF_G n=40 mn9_max=0.5 activas_mediana=98514 J_max=0.0047 desbocados=39 (CORRER G1 activas mediana=24)
+AZAR semilla=1000 estado=FUERA activas=102 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=7
+AZAR semilla=1001 estado=OK activas=317 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=131
+AZAR semilla=1002 estado=FUERA activas=20 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=12
+AZAR semilla=1003 estado=FUERA activas=169 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=14
+AZAR semilla=1004 estado=FUERA activas=282 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=9
+AZAR semilla=1005 estado=FUERA activas=263 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=3
+AZAR semilla=1006 estado=FUERA activas=115 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=118
+AZAR semilla=1007 estado=FUERA activas=268 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=33
+AZAR semilla=1008 estado=FUERA activas=89 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=48
+AZAR semilla=1009 estado=FUERA activas=35 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=6
+AZAR semilla=1010 estado=FUERA activas=168 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=19
+AZAR semilla=1011 estado=FUERA activas=23 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=9
+AZAR semilla=1012 estado=FUERA activas=264 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=10
+AZAR semilla=1013 estado=FUERA activas=43 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=4
+AZAR semilla=1014 estado=OK activas=295 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=4
+AZAR semilla=1015 estado=FUERA activas=68 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=39
+AZAR semilla=1016 estado=FUERA activas=43 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=2
+AZAR semilla=1017 estado=FUERA activas=213 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=11
+AZAR semilla=1018 estado=FUERA activas=118 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=44
+AZAR semilla=1019 estado=OK activas=318 mn9=0 rango=0 arriba=False | fijo: mn9=0 rango=0 activas=746
+CONTROL PIN PASA
+CONTROL CONTROLES_REAL PASA
+CONTROL R09_COMPLETO PASA
+CONTROL R09_DISTINTO_G1 PASA
+CONTROL AZAR_LIMPIO PASA
+CONTROL AZAR_CALIB FALLA
+VEREDICTO H_LIFP_R09_MN9 NO_MEDIDO (un control fallo)
+VEREDICTO H_LIFP_AZAR NO_MEDIDO (un control fallo)
+LECTURA sin lectura: un control fallo

@@ -1,0 +1,39 @@
+== lifp_ext.py :: H_LIFP_R09 (sello 1a4074b3) ==
+ENTORNO python=3.12.16 numpy=2.5.3 scipy=1.18.1 maquina=runnervm0hi8g
+PIN conn=3d802fd542b5d18570ba1ba0bb0abed9 annot=719904abad876c68ace1b5690c9b9b63 comp=031a4b6eac490bda17c75b65ccaa7906 lif=f6383d18a0e05efb65696175949df9fa -> True
+GRAFO neuronas=138639 aristas=15091983 | theta_real=0.00674575567 mn9_real=0.5 K=321
+R09 SHUF_G k=10 mn9=0.5 activas=97422 J=0.0031 lat_mn9=19 radio_crudo=333.415 | 4.7 s
+R09 SHUF_G k=11 mn9=0.5 activas=100183 J=0.0000 lat_mn9=25 radio_crudo=289.112 | 5.0 s
+R09 SHUF_G k=12 mn9=0 activas=97826 J=0.0016 lat_mn9=0 radio_crudo=309.979 | 4.8 s
+R09 SHUF_G k=13 mn9=1.20794e-23 activas=101187 J=0.0016 lat_mn9=9 radio_crudo=265.639 | 5.3 s
+R09 SHUF_G k=14 mn9=0.5 activas=100414 J=0.0016 lat_mn9=21 radio_crudo=277.582 | 5.5 s
+R09 SHUF_G k=15 mn9=0.5 activas=96885 J=0.0016 lat_mn9=15 radio_crudo=357.479 | 4.9 s
+R09 SHUF_G k=16 mn9=0.5 activas=101127 J=0.0000 lat_mn9=18 radio_crudo=258.788 | 5.6 s
+R09 SHUF_G k=17 mn9=0.5 activas=99273 J=0.0031 lat_mn9=15 radio_crudo=283.813 | 5.2 s
+R09 SHUF_G k=18 mn9=0.5 activas=90728 J=0.0047 lat_mn9=58 radio_crudo=470.110 | 4.7 s
+R09 SHUF_G k=19 mn9=0.5 activas=101241 J=0.0031 lat_mn9=16 radio_crudo=266.327 | 5.4 s
+JSON ext_r09_SHUF_G_k010.json md5=87ed931f7b1cba5ce0089736a5457df7
+FIN segundos=53.3
+	Command being timed: "python tools/mosca_entera/lifp_ext.py --conn /tmp/in/connectivity.parquet --comp /tmp/in/completeness.csv --annot /tmp/in/annotations.tsv --lif results/mosca_entera_2026-10-15/actions_correr/lif_real.json --out out --modo r09 --tipo SHUF_G --k0 10 --n 10 --real-json results/lifp_correr_2026-11-27/actions_correr/lifp_real.json"
+	User time (seconds): 91.23
+	System time (seconds): 0.82
+	Percent of CPU this job got: 170%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:53.95
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2598920
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5
+	Minor (reclaiming a frame) page faults: 146568
+	Voluntary context switches: 327
+	Involuntary context switches: 9303
+	Swaps: 0
+	File system inputs: 3392
+	File system outputs: 1312
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

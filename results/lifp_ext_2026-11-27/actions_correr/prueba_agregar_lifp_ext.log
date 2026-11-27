@@ -1,0 +1,32 @@
+== A. veredicto AZAR con numeros plantados ==
+MN9 nunca arriba: SOSTENIDA                                                                     PASA (20, 0)
+1 arriba: SOSTENIDA (borde)                                                                     PASA (20, 1)
+2 arriba: SIN_DECIDIR                                                                           PASA (20, 2)
+4 arriba: SIN_DECIDIR (borde)                                                                   PASA (20, 4)
+5 arriba (rango 10 cuenta): REFUTADA                                                            PASA (20, 5)
+rango 11 o mas NO cuenta como arriba                                                            PASA (20, 0)
+14 con calibracion OK: INCOMPLETO                                                               PASA (14, 14)
+las no calibradas no cuentan como arriba                                                        PASA (15, 5)
+lectura R09 SOSTENIDA + AZAR SOSTENIDA = resultado fuerte                                       PASA 
+lectura R09 SOSTENIDA + AZAR REFUTADA = sumidero generico                                       PASA 
+lectura R09 REFUTADA = ganancia concentrada en lazos                                            PASA 
+lectura con NO_MEDIDO no inventa                                                                PASA 
+
+== B. punta a punta sobre un conectoma sintetico ==
+CORRER sintetico: el real corre                                                                 PASA 
+R09 SHUF_W k0=0 corre                                                                           PASA 
+R09 SHUF_W k0=20 corre                                                                          PASA 
+R09 SHUF_G k0=0 corre                                                                           PASA 
+R09 SHUF_G k0=20 corre                                                                          PASA 
+AZAR 1000..1009 corre                                                                           PASA 
+AZAR 1010..1019 corre                                                                           PASA 
+el agregador corre (exit 0)                                                                     PASA 
+sobre un sintetico el PIN falla y todo queda NO_MEDIDO (control negativo)                       PASA 
+R09_COMPLETO da PASA (40+40 nulos leidos)                                                       PASA 
+AZAR_LIMPIO da PASA (ningun estimulo con azucar ni MN9)                                         PASA 
+R09_DISTINTO_G1 da PASA (no es la misma funcion que el CORRER)                                  PASA 
+con pin y controles forzados en verde, decide                                                   PASA R09=REFUTADA AZAR=SOSTENIDA
+un estimulo sucio apaga todo (AZAR_LIMPIO en rojo)                                              PASA 
+
+RESUMEN: TODO COMO SE ESPERABA
+EXIT_PRUEBA=0

@@ -1,0 +1,34 @@
+== lifp_ext.py :: H_LIFP_AZAR (sello 1a4074b3) ==
+ENTORNO python=3.12.16 numpy=2.5.3 scipy=1.18.1 maquina=runnervm3lb7s
+PIN conn=3d802fd542b5d18570ba1ba0bb0abed9 annot=719904abad876c68ace1b5690c9b9b63 comp=031a4b6eac490bda17c75b65ccaa7906 lif=f6383d18a0e05efb65696175949df9fa -> True
+GRAFO neuronas=138639 aristas=15091983 | theta_real=0.00674575567 mn9_real=0.5 K=321
+AZAR semilla=1000 estado=FUERA theta=0.0041219 activas=102 mn9=0 rango=0 arriba=False limpio=True | fijo: mn9=0 activas=7 | 55.6 s
+AZAR semilla=1001 estado=OK theta=0.00512642 activas=317 mn9=0 rango=0 arriba=False limpio=True | fijo: mn9=0 activas=131 | 55.8 s
+AZAR semilla=1002 estado=FUERA theta=0.00542563 activas=20 mn9=0 rango=0 arriba=False limpio=True | fijo: mn9=0 activas=12 | 57.0 s
+AZAR semilla=1003 estado=FUERA theta=0.00505847 activas=169 mn9=0 rango=0 arriba=False limpio=True | fijo: mn9=0 activas=14 | 56.4 s
+AZAR semilla=1004 estado=FUERA theta=0.00460625 activas=282 mn9=0 rango=0 arriba=False limpio=True | fijo: mn9=0 activas=9 | 56.4 s
+JSON ext_azar_1000_n5.json md5=5b4c193fa8a5f67670d995c01deae38d
+FIN segundos=283.5
+	Command being timed: "python tools/mosca_entera/lifp_ext.py --conn /tmp/in/connectivity.parquet --comp /tmp/in/completeness.csv --annot /tmp/in/annotations.tsv --lif results/mosca_entera_2026-10-15/actions_correr/lif_real.json --out out --modo azar --semillas 1000,1001,1002,1003,1004 --real-json results/lifp_correr_2026-11-27/actions_correr/lifp_real.json"
+	User time (seconds): 285.95
+	System time (seconds): 0.53
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:43.96
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2279216
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5
+	Minor (reclaiming a frame) page faults: 225335
+	Voluntary context switches: 240
+	Involuntary context switches: 3002
+	Swaps: 0
+	File system inputs: 3648
+	File system outputs: 1144
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
