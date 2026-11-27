@@ -39,7 +39,9 @@ v, n, a = ae.veredicto_azar(azar(["OK"] * 15 + ["NO_BAJA"] * 5, [1] * 5 + [0] * 
 rep("lectura R09 SOSTENIDA + AZAR SOSTENIDA = resultado fuerte", "resultado fuerte" in ae.lectura("SOSTENIDA", "SOSTENIDA"))
 rep("lectura R09 SOSTENIDA + AZAR REFUTADA = sumidero generico", "sumidero" in ae.lectura("SOSTENIDA", "REFUTADA"))
 rep("lectura R09 REFUTADA = ganancia concentrada en lazos", "ganancia concentrada" in ae.lectura("REFUTADA", "SOSTENIDA"))
-rep("lectura con NO_MEDIDO no inventa", "sin lectura" in ae.lectura("NO_MEDIDO", "NO_MEDIDO"))
+rep("lectura con R09 NO_MEDIDO no inventa", "sin lectura" in ae.lectura("NO_MEDIDO", "NO_MEDIDO"))
+rep("lectura R09 REFUTADA habla aunque AZAR sea NO_MEDIDO", "ganancia concentrada" in ae.lectura("REFUTADA", "NO_MEDIDO"))
+rep("lectura R09 SOSTENIDA con AZAR NO_MEDIDO no afirma especificidad", "no se midio" in ae.lectura("SOSTENIDA", "NO_MEDIDO"))
 
 print("\n== B. punta a punta sobre un conectoma sintetico ==")
 tmp = tempfile.mkdtemp()
@@ -75,6 +77,15 @@ for f in glob.glob(os.path.join(E, "ext_*.json")) + glob.glob(os.path.join(C, "l
 s = subprocess.run([sys.executable, os.path.join(AQUI, "agregar_lifp_ext.py"), "--dir", E, "--correr-dir", C], capture_output=True, text=True)
 sal = json.load(open(os.path.join(E, "agregado_lifp_ext.json")))
 rep("con pin y controles forzados en verde, decide", sal["R09_MN9"] != "NO_MEDIDO" and sal["AZAR"] != "NO_MEDIDO", "R09=%s AZAR=%s" % (sal["R09_MN9"], sal["AZAR"]))
+# controles POR LECTURA: AZAR_CALIB en rojo (6 semillas FUERA) no apaga R09
+for f in glob.glob(os.path.join(E, "ext_azar_*.json")):
+    d = json.load(open(f))
+    for k in sorted(d["semillas"])[:3]:
+        d["semillas"][k]["estado"] = "FUERA"
+    json.dump(d, open(f, "w"))
+subprocess.run([sys.executable, os.path.join(AQUI, "agregar_lifp_ext.py"), "--dir", E, "--correr-dir", C], capture_output=True, text=True)
+sal = json.load(open(os.path.join(E, "agregado_lifp_ext.json")))
+rep("AZAR_CALIB en rojo: AZAR NO_MEDIDO pero R09 decide", (not sal["controles"]["AZAR_CALIB"]) and sal["AZAR"] == "NO_MEDIDO" and sal["R09_MN9"] != "NO_MEDIDO", "R09=%s AZAR=%s" % (sal["R09_MN9"], sal["AZAR"]))
 # un estimulo con MN9 adentro apaga el control
 f = sorted(glob.glob(os.path.join(E, "ext_azar_*.json")))[0]
 d = json.load(open(f)); k = sorted(d["semillas"])[0]; d["semillas"][k]["limpio"] = False; json.dump(d, open(f, "w"))
