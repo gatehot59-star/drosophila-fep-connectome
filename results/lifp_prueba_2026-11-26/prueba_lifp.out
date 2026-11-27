@@ -50,7 +50,7 @@ FIN segundos=1.0
 CTRL_UMB051 da FALLA en grafo inventado (el control discrimina) PASA 
 CTRL_TASA049 da FALLA en grafo inventado (el control discrimina) PASA 
 CTRL_DISTINTA da PASA (LIFP no es UMB)                     PASA J=0.2500 dmax=0.341
-calibracion llega a estado OK o FUERA con theta > 0        PASA estado=OK theta=0.0738079 activas=316 estado=OK
+calibracion llega a estado OK o FUERA con theta > 0        PASA estado=OK theta=0.0738079 activas=316
 modo nulos SHUF_W corre (exit 0)                           PASA 
 nulos SHUF_W: theta fijo = theta del real                  PASA 
 nulos SHUF_W: 2 nulos con mn9/activas/J                    PASA 
