@@ -1,0 +1,126 @@
+name: lifp-ext
+# H_LIFP_R09 y H_LIFP_AZAR (sello SELLO-LIFP-R09-AZAR.md, 1a4074b3). Lecturas posteriores al CORRER del sello 2dc6359.
+# R09: los 80 nulos de la 049, cada uno normalizado a su radio 0,9, theta fijo del real. AZAR: 20 estimulos al azar sobre el real,
+# theta recalibrado, MN9 arriba o no. Usa results/lifp_correr_2026-11-27/actions_correr/lifp_real.json (ya commiteado).
+# Solo se dispara al pushear results/lifp_ext_2026-11-27/CORRER en esta rama.
+on:
+  push:
+    branches: ["titan/mosca-entera-2026-10-15"]
+    paths: ["results/lifp_ext_2026-11-27/CORRER"]
+permissions:
+  contents: write
+env:
+  DEPS: numpy==2.5.3 pandas==3.0.5 scipy==1.18.1 pyarrow==25.0.1
+  CONN_URL: https://raw.githubusercontent.com/philshiu/Drosophila_brain_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/Connectivity_783.parquet
+  COMP_URL: https://raw.githubusercontent.com/philshiu/Drosophila_brain_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/Completeness_783.csv
+  ANNOT_URL: https://raw.githubusercontent.com/flyconnectome/flywire_annotations/17fc57722002e1a7d38cdd0c89ac382bf92718da/supplemental_files/Supplemental_file1_neuron_annotations.tsv
+  LIF: results/mosca_entera_2026-10-15/actions_correr/lif_real.json
+  REAL: results/lifp_correr_2026-11-27/actions_correr/lifp_real.json
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: prueba contra los modulos reales
+        shell: bash
+        run: |
+          python -m pip install $DEPS
+          mkdir -p out
+          python -m pip freeze > out/versiones_prueba.txt
+          for f in liq_entera umb_entera lifp_entera lifp_ext agregar_mosca_entera agregar_lifp_ext prueba_lifp prueba_agregar_lifp_ext; do echo "blob $f $(git hash-object tools/mosca_entera/$f.py)" >> out/versiones_prueba.txt; done
+          set +e
+          python tools/mosca_entera/prueba_agregar_lifp_ext.py 2>&1 | tee out/prueba_agregar_lifp_ext.log
+          echo "EXIT_PRUEBA=${PIPESTATUS[0]}" >> out/prueba_agregar_lifp_ext.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lifp-ext-prueba
+          path: out/
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: r09_W_k000, cmd: "--modo r09 --tipo SHUF_W --k0 0 --n 10"}
+          - {parte: r09_W_k010, cmd: "--modo r09 --tipo SHUF_W --k0 10 --n 10"}
+          - {parte: r09_W_k020, cmd: "--modo r09 --tipo SHUF_W --k0 20 --n 10"}
+          - {parte: r09_W_k030, cmd: "--modo r09 --tipo SHUF_W --k0 30 --n 10"}
+          - {parte: r09_G_k000, cmd: "--modo r09 --tipo SHUF_G --k0 0 --n 10"}
+          - {parte: r09_G_k010, cmd: "--modo r09 --tipo SHUF_G --k0 10 --n 10"}
+          - {parte: r09_G_k020, cmd: "--modo r09 --tipo SHUF_G --k0 20 --n 10"}
+          - {parte: r09_G_k030, cmd: "--modo r09 --tipo SHUF_G --k0 30 --n 10"}
+          - {parte: azar_1000, cmd: "--modo azar --semillas 1000,1001,1002,1003,1004"}
+          - {parte: azar_1005, cmd: "--modo azar --semillas 1005,1006,1007,1008,1009"}
+          - {parte: azar_1010, cmd: "--modo azar --semillas 1010,1011,1012,1013,1014"}
+          - {parte: azar_1015, cmd: "--modo azar --semillas 1015,1016,1017,1018,1019"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: medir
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pip install $DEPS
+          mkdir -p /tmp/in out
+          curl -fsSL -o /tmp/in/connectivity.parquet "$CONN_URL"
+          curl -fsSL -o /tmp/in/completeness.csv "$COMP_URL"
+          curl -fsSL -o /tmp/in/annotations.tsv "$ANNOT_URL"
+          python -m pip freeze > out/versiones_${{ matrix.parte }}.txt
+          md5sum /tmp/in/* "$LIF" "$REAL" tools/mosca_entera/*.py >> out/versiones_${{ matrix.parte }}.txt
+          for f in liq_entera umb_entera lifp_entera lifp_ext; do echo "blob $f $(git hash-object tools/mosca_entera/$f.py)" >> out/versiones_${{ matrix.parte }}.txt; done
+          nproc >> out/versiones_${{ matrix.parte }}.txt
+          free -m >> out/versiones_${{ matrix.parte }}.txt
+          if [ -x /usr/bin/time ]; then TV="/usr/bin/time -v"; else TV=""; fi
+          $TV python tools/mosca_entera/lifp_ext.py --conn /tmp/in/connectivity.parquet --comp /tmp/in/completeness.csv --annot /tmp/in/annotations.tsv --lif "$LIF" --out out ${{ matrix.cmd }} --real-json "$REAL" 2>&1 | tee out/medir_${{ matrix.parte }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lifp-ext-medir-${{ matrix.parte }}
+          path: out/
+  agregar:
+    needs: [prueba, medir]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lifp-ext-*
+          path: art
+      - name: agregar y commitear
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pip install $DEPS
+          W=/tmp/todo
+          mkdir -p "$W"
+          find art -name 'ext_*.json' -exec cp {} "$W"/ \;
+          D=results/lifp_ext_2026-11-27/actions_correr
+          mkdir -p "$D"
+          find art -name '*.log' -exec cp {} "$D"/ \;
+          find art -name 'versiones_*.txt' -exec cp {} "$D"/ \;
+          set +e
+          python tools/mosca_entera/agregar_lifp_ext.py --dir "$W" --correr-dir results/lifp_correr_2026-11-27/actions_correr 2>&1 | tee "$D"/agregar_stdout.log
+          RC=$?
+          set -e
+          echo "EXIT_AGREGAR=$RC" >> "$D"/agregar_stdout.log
+          cp "$W"/*.json "$D"/ 2>/dev/null || true
+          cp "$W"/agregado_lifp_ext.log "$D"/ 2>/dev/null || true
+          (cd "$D" && rm -f MD5SUMS.txt && md5sum * > MD5SUMS.txt)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add "$D"
+          git commit -m "medicion(LIFP): R09 y AZAR, aplicado en Actions" || echo nada_que_commitear
+          git pull --rebase origin titan/mosca-entera-2026-10-15 || true
+          git push origin HEAD:titan/mosca-entera-2026-10-15
