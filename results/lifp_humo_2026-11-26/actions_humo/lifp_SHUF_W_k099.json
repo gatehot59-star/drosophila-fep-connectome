@@ -1,0 +1,40 @@
+{
+ "version": "2026-11-26-lifp",
+ "humo": true,
+ "sin_pin": false,
+ "modo": "nulos",
+ "md5": {
+  "conn": "3d802fd542b5d18570ba1ba0bb0abed9",
+  "annot": "719904abad876c68ace1b5690c9b9b63",
+  "comp": "031a4b6eac490bda17c75b65ccaa7906",
+  "lif": "f6383d18a0e05efb65696175949df9fa"
+ },
+ "n": 138639,
+ "aristas": 15091983,
+ "mn9": 138332,
+ "K": 321,
+ "N_OBJ": 321,
+ "TOL": 32,
+ "tau": 30,
+ "refractario": 1,
+ "tipo": "SHUF_W",
+ "k0": 99,
+ "nulos": {
+  "99": {
+   "mn9": 0.0,
+   "activas": 19,
+   "desbocado": false,
+   "J": 0.030303030303030304,
+   "lat_mn9": 0,
+   "n1": 0,
+   "D1p": 0.0,
+   "radio_crudo": 209.23372372928137,
+   "radio_g1": 0.08700779818895944
+  }
+ },
+ "radio_crudo_real": 2164.2928022082533,
+ "factor": 0.000415840222303433,
+ "theta_real": 0.006576657295227051,
+ "real_humo": true,
+ "segundos": 6.661083221435547
+}

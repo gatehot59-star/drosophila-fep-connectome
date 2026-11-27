@@ -1,0 +1,13 @@
+9bd92085ad1858929e6e3f9c5efef577  lifp_SHUF_G_k099.json
+4fa7706641510d2333136d70c65cfde8  lifp_SHUF_G_k099_top.npz
+1cd62c278010698e7bb07dfde5f25647  lifp_SHUF_W_k099.json
+e82ea3895325bf2f9e898319e26ade83  lifp_SHUF_W_k099_top.npz
+78834beb0f415fbfebf7e0576117ea3a  lifp_real.json
+489ab83cc8d876df5e2fcf07bb775d6c  lifp_real_top.npz
+498ce2e15198e9a069a47324076efe4a  nulos_G_k099.log
+0887fa46ba5092ec05c0bbe189d5c90c  nulos_W_k099.log
+60f5adafc7356a7654f34f6bebef9bc6  prueba_lifp.log
+5b432ecc3e5a65e245ec2fd9af983e04  real.log
+586fe08ab2be2beb7ee246c844773ff3  versiones_G_k099.txt
+3700e2884f731b1da5684fa903dfc72d  versiones_W_k099.txt
+dc265c94827f9209392a5d98e216888e  versiones_real.txt
