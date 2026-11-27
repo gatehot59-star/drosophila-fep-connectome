@@ -1,0 +1,12 @@
+{
+ "controles": {
+  "PIN": true,
+  "CONTROLES_REAL": true,
+  "R09_COMPLETO": true,
+  "R09_DISTINTO_G1": true,
+  "AZAR_LIMPIO": true,
+  "AZAR_CALIB": false
+ },
+ "R09_MN9": "REFUTADA",
+ "AZAR": "NO_MEDIDO"
+}

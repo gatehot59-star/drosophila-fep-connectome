@@ -1,0 +1,4 @@
+3fae223d5863f137c1033c969d45b5f6  agregado_lifp_ext.json
+759e371cc2613cff30c27846f32a7ae8  agregado_lifp_ext.log
+d1d51676553c25d9ccaedb4344440d1f  agregar_stdout.log
+686f5b22a386a714a6614d7b8e95636f  versiones.txt
