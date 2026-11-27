@@ -1,0 +1,139 @@
+{
+ "version": "2026-11-26-lifp",
+ "humo": false,
+ "sin_pin": false,
+ "modo": "nulos",
+ "md5": {
+  "conn": "3d802fd542b5d18570ba1ba0bb0abed9",
+  "annot": "719904abad876c68ace1b5690c9b9b63",
+  "comp": "031a4b6eac490bda17c75b65ccaa7906",
+  "lif": "f6383d18a0e05efb65696175949df9fa"
+ },
+ "n": 138639,
+ "aristas": 15091983,
+ "mn9": 138332,
+ "K": 321,
+ "N_OBJ": 321,
+ "TOL": 32,
+ "tau": 30,
+ "refractario": 1,
+ "tipo": "SHUF_G",
+ "k0": 20,
+ "nulos": {
+  "20": {
+   "mn9": 0.0,
+   "activas": 33,
+   "desbocado": false,
+   "J": 0.0,
+   "lat_mn9": 0,
+   "n1": 0,
+   "D1p": 0.0,
+   "radio_crudo": 311.39584755475477,
+   "radio_g1": 0.12949091847153
+  },
+  "21": {
+   "mn9": 0.0,
+   "activas": 24,
+   "desbocado": false,
+   "J": 0.0029069767441860465,
+   "lat_mn9": 0,
+   "n1": 0,
+   "D1p": 0.0,
+   "radio_crudo": 235.89198740328385,
+   "radio_g1": 0.09809337648137625
+  },
+  "22": {
+   "mn9": 0.0,
+   "activas": 24,
+   "desbocado": false,
+   "J": 0.0,
+   "lat_mn9": 0,
+   "n1": 0,
+   "D1p": 0.0,
+   "radio_crudo": 259.06742805969907,
+   "radio_g1": 0.1077306568759196
+  },
+  "23": {
+   "mn9": 0.0,
+   "activas": 215,
+   "desbocado": false,
+   "J": 0.001869158878504673,
+   "lat_mn9": 0,
+   "n1": 0,
+   "D1p": 0.0,
+   "radio_crudo": 338.88962601718066,
+   "radio_g1": 0.14092393741930606
+  },
+  "24": {
+   "mn9": 0.0,
+   "activas": 36,
+   "desbocado": false,
+   "J": 0.0,
+   "lat_mn9": 0,
+   "n1": 0,
+   "D1p": 0.0,
+   "radio_crudo": 379.2466039783282,
+   "radio_g1": 0.15770599210616373
+  },
+  "25": {
+   "mn9": 0.0,
+   "activas": 24,
+   "desbocado": false,
+   "J": 0.0,
+   "lat_mn9": 0,
+   "n1": 0,
+   "D1p": 0.0,
+   "radio_crudo": 251.03176522614274,
+   "radio_g1": 0.10438910505685824
+  },
+  "26": {
+   "mn9": 0.0,
+   "activas": 26,
+   "desbocado": false,
+   "J": 0.0,
+   "lat_mn9": 0,
+   "n1": 0,
+   "D1p": 0.0,
+   "radio_crudo": 306.03287052125825,
+   "radio_g1": 0.1272607769097127
+  },
+  "27": {
+   "mn9": 0.0,
+   "activas": 23,
+   "desbocado": false,
+   "J": 0.0,
+   "lat_mn9": 0,
+   "n1": 0,
+   "D1p": 0.0,
+   "radio_crudo": 262.48096529224506,
+   "radio_g1": 0.10915014295754251
+  },
+  "28": {
+   "mn9": 0.0,
+   "activas": 29,
+   "desbocado": false,
+   "J": 0.0028653295128939827,
+   "lat_mn9": 0,
+   "n1": 0,
+   "D1p": 0.0,
+   "radio_crudo": 332.5819967196954,
+   "radio_g1": 0.13830097145003223
+  },
+  "29": {
+   "mn9": 0.0,
+   "activas": 24,
+   "desbocado": false,
+   "J": 0.0,
+   "lat_mn9": 0,
+   "n1": 0,
+   "D1p": 0.0,
+   "radio_crudo": 273.24711445895576,
+   "radio_g1": 0.11362714082037922
+  }
+ },
+ "radio_crudo_real": 2164.2928022083397,
+ "factor": 0.0004158402223034164,
+ "theta_real": 0.006745755672454834,
+ "real_humo": false,
+ "segundos": 71.99229025840759
+}

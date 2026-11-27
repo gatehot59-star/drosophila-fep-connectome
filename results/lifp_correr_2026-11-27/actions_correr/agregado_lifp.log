@@ -1,0 +1,16 @@
+== agregar_lifp.py :: H_LIFPROPIO (sello 2dc6359) ==
+LIF results/mosca_entera_2026-10-15/actions_correr/lif_real.json md5=f6383d18a0e05efb65696175949df9fa K=321
+REAL theta=0.00674575567 activas=317 estado=OK mn9=0.5 rango_mn9=1 J_lifp=0.807365 (instrumento 0.807365) lat_mn9=22
+NULOS SHUF_W n=40 mn9_max=0 J_max=0.0549 activas_mediana=15 desbocados=0
+NULOS SHUF_G n=40 mn9_max=0 J_max=0.0029 activas_mediana=24 desbocados=0
+K32 SHUF_G k=32 mn9=0 (real 0.5) activas=23 lat_mn9=0 n1=1 D1p=11.0
+CONTROL PIN PASA
+CONTROL CALIB_REAL PASA
+CONTROL CTRL_UMB051 PASA
+CONTROL CTRL_TASA049 PASA
+CONTROL CTRL_DISTINTA PASA
+CONTROL J_COHERENTE PASA
+VEREDICTO H_LIFP_MN9 SOSTENIDA nulos_ge={'SHUF_W': 0, 'SHUF_G': 0}
+VEREDICTO H_LIFP_CONJUNTO SOSTENIDA nulos_ge={'SHUF_W': 0, 'SHUF_G': 0}
+VEREDICTO H_LIFP_GANA SOSTENIDA d=+0.4754
+LECTURA con un LIF propio y theta fijo, el cableado real lleva el azucar a MN9 mejor que 80 barajados; con CONJUNTO SOSTENIDA se puede sellar la destilacion
