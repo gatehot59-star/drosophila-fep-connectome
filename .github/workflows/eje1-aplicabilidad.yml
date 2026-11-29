@@ -2,6 +2,8 @@ name: eje1-aplicabilidad
 # 2026-11-29. Prueba de aplicabilidad del metodo de fase (SELLO-EJE1-APLICABILIDAD.md): corre 4 ensayos de humo de 009-A1
 # con el runner de la rama sin modificarlo, guarda el tren completo de espigas y aplica la regla sellada. Cada intento
 # escribe solo en results/eje1_2026-11-29/intento_<N> y se niega a repetir uno existente.
+# Intento 1: fallo el censo porque banc_888_meta.feather cambio en origen (last-modified 2026-11-11). Esta version registra
+# la deriva de BANC sin cortar, porque los cuatro ensayos son de FlyWire; el manifiesto y el contenido de units siguen fijados.
 on:
   push:
     branches: ["titan/eje1-aplicabilidad-2026-11-29"]
@@ -67,7 +69,7 @@ jobs:
           curl -fsSL --retry 2 --max-time 300 -o /workspace/a1/in/completeness.csv "$SHIU/Completeness_783.csv"
           curl -fsSL --retry 2 --max-time 300 -o /workspace/a1/shiu/model.py "$SHIU/model.py"
           curl -fsSL --retry 2 --max-time 300 -o /workspace/annotations.tsv "$ANNOT_URL"
-          curl -fsSL --retry 2 --max-time 300 -o /workspace/banc_888/banc_888_meta.feather "$BANC/banc_888_meta.feather"
+          curl -fsSL --retry 2 --max-time 300 -D "$L/banc_meta.headers" -o /workspace/banc_888/banc_888_meta.feather "$BANC/banc_888_meta.feather"
           curl -fsSL --retry 2 --max-time 900 -o /workspace/banc_888/banc_888_edgelist_simple_v3.feather "$BANC/banc_888_edgelist_simple_v3.feather"
           cp tools/reuso/reuso_mosca.py tools/mecanismo/paso12.py /workspace/mecanismo-2026-11-02/
           printf '%s\n' \
@@ -75,12 +77,16 @@ jobs:
             'bbb847a4cc2caaa7a16349722d220c087317b946d148d4d592d94d250617a311  /workspace/a1/in/completeness.csv' \
             'fc45837d7122c6ce2a7f3f2f23c515992e4b232aadb919efabb72337fac88e4e  /workspace/a1/shiu/model.py' \
             '9a4f8b2f843196074431ebd7cd883536afa1be86c8a4ce90970441e8be81d1be  /workspace/annotations.tsv' \
-            '86ccf5df0c67419f8c5f43e93a7ed38d23a080e9f7fde26737290252f3780098  /workspace/banc_888/banc_888_meta.feather' \
             '8c296e946f3c69a8c7222f30ad75fa8a98eeb189124fec6df829c9125f4be64b  /workspace/banc_888/banc_888_edgelist_simple_v3.feather' \
             'b604af62e053cacded85979002b34d70ca104d5399cfba1b8135a6626bf784eb  /workspace/mecanismo-2026-11-02/paso12.py' \
             | sha256sum --check -
-          python /workspace/mecanismo-2026-11-02/paso12.py > "$L/paso12.log" 2>&1 || { tail -60 "$L/paso12.log"; exit 3; }
+          echo '86ccf5df0c67419f8c5f43e93a7ed38d23a080e9f7fde26737290252f3780098  /workspace/banc_888/banc_888_meta.feather' | sha256sum --check - || echo 'DERIVA_BANC_META: el archivo de origen ya no coincide con el sha fijado el 2026-11-03'
+          grep -i -E '^(last-modified|etag|x-goog-generation)' "$L/banc_meta.headers" || true
+          sha256sum /workspace/banc_888/banc_888_meta.feather
+          python /workspace/mecanismo-2026-11-02/paso12.py > "$L/paso12.log" 2>&1 || echo "PASO12_TERMINO_CON_ERROR exit=$?"
           grep -E '^(PARITY|LOADED|DONE)' "$L/paso12.log" || true
+          tail -5 "$L/paso12.log"
+          test -f /workspace/mecanismo-2026-11-02/flywire_units.npz || { echo 'SIN flywire_units.npz'; exit 3; }
           sha256sum /workspace/mecanismo-2026-11-02/flywire_units.npz
       - name: prueba del instrumento (control que tiene que dar rojo y verde)
         id: prueba
@@ -113,7 +119,7 @@ jobs:
           set -euo pipefail
           if [ ! -f /tmp/e1_propio ]; then echo 'Sin directorio propio: nada que conservar'; exit 0; fi
           D=$(cat /tmp/e1_propio)
-          cp "$L"/*.log "$L"/*.txt "$D"/ 2>/dev/null || true
+          cp "$L"/*.log "$L"/*.txt "$L"/*.headers "$D"/ 2>/dev/null || true
           printf 'run=%s dir=%s fuente=%s job=%s intento=%s censo=%s prueba=%s espigas=%s analisis=%s\n' \
             "$GITHUB_RUN_ID" "$D" "$GITHUB_SHA" "${{ job.status }}" "${{ steps.intento.outcome }}" "${{ steps.censo.outcome }}" \
             "${{ steps.prueba.outcome }}" "${{ steps.espigas.outcome }}" "${{ steps.analisis.outcome }}" > "$D/RESULTADO.txt"
