@@ -1,0 +1,37 @@
+DUMP A__1001 total=347462 sha=6692f8bc27b1161448269bd348f6c957a60ee8983d3a8a665e7aec32b40a8448 seg=43.6
+DUMP A__1002 total=347863 sha=37644e0d0f258a229a5367db575fa15df6255fc5f041d8bb51d0efda1dc6e046 seg=45.7
+DUMP A__1003 total=345460 sha=7bec921684c45e7f1400cd9b47e3936f12dfbea8790c1ed9a5938c132fc0f98c seg=43.4
+DUMP A__1004 total=344975 sha=3b216ef064698178ed16e1d1662097291f4698bc6b8953721ac6391608434bfc seg=43.5
+DUMP A__1005 total=344734 sha=71352e75df6534b2bc4ab6fa4a9441ee0274b17acb16c572eb2fd3684c626bdd seg=43.0
+DUMP A__1006 total=345925 sha=02b7bb8d8bb981fc253898fb801696514e380b7d7458bc0e216c7001955ccace seg=42.8
+DUMP B__1011 total=54743 sha=395c6cf136555e0851e9be4e6848b22dc8937d6ce3ea1782a6dcde47c369e712 seg=46.7
+DUMP B__1012 total=54787 sha=4a0aad32f7ec4623b38d9b1021dde12c15c4d256b885fff8c78d70523a8bc860 seg=45.0
+DUMP B__1013 total=53683 sha=56fde2c61a30c8b9c429517df718c151e5e62f097d057f9ae01eccdebe9a6c13 seg=43.0
+DUMP B__1014 total=54755 sha=a50a0618b7ddcb72489ac88aac2aedc440fe24a802e59791c4fcb4eafa841334 seg=47.8
+DUMP B__1015 total=55716 sha=fcb5a3550ee72c7913241058226f08ae02e03a768c72ebac54cb6569cddddbfa seg=44.7
+DUMP B__1016 total=54322 sha=2b1dc88c63d31368c9b10fa51cf0fbc8eed1999fd052811f50f01af7d74b0f0f seg=44.6
+total 5644
+-rw-r--r-- 1 runner runner    258 Nov 29 22:31 A__1001.meta.json
+-rw-r--r-- 1 runner runner 800039 Nov 29 22:31 A__1001.npz
+-rw-r--r-- 1 runner runner    258 Nov 29 22:31 A__1002.meta.json
+-rw-r--r-- 1 runner runner 800481 Nov 29 22:31 A__1002.npz
+-rw-r--r-- 1 runner runner    258 Nov 29 22:32 A__1003.meta.json
+-rw-r--r-- 1 runner runner 795030 Nov 29 22:32 A__1003.npz
+-rw-r--r-- 1 runner runner    258 Nov 29 22:33 A__1004.meta.json
+-rw-r--r-- 1 runner runner 793751 Nov 29 22:33 A__1004.npz
+-rw-r--r-- 1 runner runner    258 Nov 29 22:33 A__1005.meta.json
+-rw-r--r-- 1 runner runner 792885 Nov 29 22:33 A__1005.npz
+-rw-r--r-- 1 runner runner    258 Nov 29 22:34 A__1006.meta.json
+-rw-r--r-- 1 runner runner 795438 Nov 29 22:34 A__1006.npz
+-rw-r--r-- 1 runner runner    250 Nov 29 22:35 B__1011.meta.json
+-rw-r--r-- 1 runner runner 154574 Nov 29 22:35 B__1011.npz
+-rw-r--r-- 1 runner runner    249 Nov 29 22:36 B__1012.meta.json
+-rw-r--r-- 1 runner runner 155187 Nov 29 22:36 B__1012.npz
+-rw-r--r-- 1 runner runner    249 Nov 29 22:36 B__1013.meta.json
+-rw-r--r-- 1 runner runner 152127 Nov 29 22:36 B__1013.npz
+-rw-r--r-- 1 runner runner    250 Nov 29 22:37 B__1014.meta.json
+-rw-r--r-- 1 runner runner 155010 Nov 29 22:37 B__1014.npz
+-rw-r--r-- 1 runner runner    250 Nov 29 22:38 B__1015.meta.json
+-rw-r--r-- 1 runner runner 157316 Nov 29 22:38 B__1015.npz
+-rw-r--r-- 1 runner runner    250 Nov 29 22:39 B__1016.meta.json
+-rw-r--r-- 1 runner runner 153593 Nov 29 22:39 B__1016.npz

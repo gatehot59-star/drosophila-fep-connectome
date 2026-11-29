@@ -1,0 +1,1 @@
+run=46318009859 dir=results/eje1_2026-11-29/alt2_intento_1 fuente=4a84e9ba3402dd9fca9a79b0eabb23cace198977 job=success intento=success datos=success prueba=success repro=success ensayos=success aplicar=success

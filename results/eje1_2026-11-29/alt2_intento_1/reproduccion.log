@@ -1,0 +1,3 @@
+DUMP repro_B_900 total=5154 sha=fe00b8c895f587036af27752a0b5ec58cc479ea6cffb53b1c9f7fb33affeef9e seg=35.7
+HUELLA_NUEVA fe00b8c895f587036af27752a0b5ec58cc479ea6cffb53b1c9f7fb33affeef9e
+REPRODUCCION OK: coincide con fe00b8c895f58703 del humo
