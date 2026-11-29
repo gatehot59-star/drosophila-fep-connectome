@@ -1,0 +1,60 @@
+celdas encontradas=32 de 32
+NO MEDIDO (celdas que faltan): ninguna
+celdas con semillas distintas de 20: ninguna
+
+TABLA: MSE medio (sd) por tarea y brazo, 20 semillas; predictor trivial entre corchetes
+tarea                      A                 F                RB                RW                RS                LB                LW                LS
+Rec4[0.333]      0.00124(0.00087)  0.14378(0.03736)  0.00086(0.00031)  0.00081(0.00028)  0.00092(0.00040)  0.00154(0.00220)  0.00101(0.00059)  0.00109(0.00063)
+Rec10[0.333]     0.20862(0.01690)  0.27650(0.01148)  0.20606(0.02384)  0.20349(0.01680)  0.20226(0.01708)  0.20457(0.02180)  0.20071(0.01510)  0.20318(0.01619)
+Xor14[1.000]     0.10148(0.13093)  0.96084(0.04910)  0.02407(0.02222)  0.02225(0.02848)  0.02659(0.04317)  0.03696(0.06654)  0.04693(0.11319)  0.04413(0.08676)
+Xor28[1.000]     0.87903(0.10206)  0.99715(0.00597)  0.87658(0.08402)  0.82400(0.12995)  0.85979(0.09022)  0.88576(0.09013)  0.87355(0.09018)  0.86882(0.09212)
+
+RESOLUBLE Rec4: A=0.00124 contra trivial=0.33333 -> si
+RESOLUBLE Rec10: A=0.20862 contra trivial=0.33333 -> NO
+RESOLUBLE Xor14: A=0.10148 contra trivial=1.00000 -> si
+RESOLUBLE Xor28: A=0.87903 contra trivial=1.00000 -> NO
+CONTROL DE RESOLUBILIDAD: 2/4 tareas resueltas por el techo -> FALLA
+
+T1  RW contra RB: piso: cableado congelado contra ruido congelado
+  Rec4   RW=0.00081 RB=0.00086 ratio=0.937x p_welch=0.5672 p_holm=1.0000 p_perm=0.5726 -> indistinguibles
+  Rec10  RW=0.20349 RB=0.20606 ratio=0.988x p_welch=0.6963 p_holm=1.0000 p_perm=0.7090 -> indistinguibles
+  Xor14  RW=0.02225 RB=0.02407 ratio=0.924x p_welch=0.8232 p_holm=1.0000 p_perm=0.8292 -> indistinguibles
+  Xor28  RW=0.82400 RB=0.87658 ratio=0.940x p_welch=0.1383 p_holm=0.5532 p_perm=0.1369 -> indistinguibles
+  VEREDICTO T1: SIN VEREDICTO: TAREAS NO RESUELTAS POR EL TECHO (el texto habria sido: EL CABLEADO CONGELADO NO APORTA sobre el ruido en estas tareas: le gana solo en 0/4)
+
+T2a  RW contra RS: cableado de la mosca contra su shuffle, tau fija
+  Rec4   RW=0.00081 RS=0.00092 ratio=0.880x p_welch=0.3259 p_holm=1.0000 p_perm=0.3294 -> indistinguibles
+  Rec10  RW=0.20349 RS=0.20226 ratio=1.006x p_welch=0.8202 p_holm=1.0000 p_perm=0.8187 -> indistinguibles
+  Xor14  RW=0.02225 RS=0.02659 ratio=0.837x p_welch=0.7097 p_holm=1.0000 p_perm=0.7395 -> indistinguibles
+  Xor28  RW=0.82400 RS=0.85979 ratio=0.958x p_welch=0.3189 p_holm=1.0000 p_perm=0.3175 -> indistinguibles
+  VEREDICTO T2a: SIN VEREDICTO: TAREAS NO RESUELTAS POR EL TECHO (el texto habria sido: PAGA LA SPARSITY, NO LA MOSCA: indistinguibles en 4/4)
+
+T2b  LW contra LS: cableado de la mosca contra su shuffle, tau liquida
+  Rec4   LW=0.00101 LS=0.00109 ratio=0.922x p_welch=0.6642 p_holm=1.0000 p_perm=0.6681 -> indistinguibles
+  Rec10  LW=0.20071 LS=0.20318 ratio=0.988x p_welch=0.6210 p_holm=1.0000 p_perm=0.6179 -> indistinguibles
+  Xor14  LW=0.04693 LS=0.04413 ratio=1.063x p_welch=0.9305 p_holm=1.0000 p_perm=0.9099 -> indistinguibles
+  Xor28  LW=0.87355 LS=0.86882 ratio=1.005x p_welch=0.8704 p_holm=1.0000 p_perm=0.8719 -> indistinguibles
+  VEREDICTO T2b: SIN VEREDICTO: TAREAS NO RESUELTAS POR EL TECHO (el texto habria sido: PAGA LA SPARSITY, NO LA MOSCA: indistinguibles en 4/4)
+
+T3  LW contra RW: tau liquida contra tau fija sobre el cableado de la mosca
+  Rec4   LW=0.00101 RW=0.00081 ratio=1.248x p_welch=0.1820 p_holm=0.6814 p_perm=0.1931 -> indistinguibles
+  Rec10  LW=0.20071 RW=0.20349 ratio=0.986x p_welch=0.5854 p_holm=0.7099 p_perm=0.5838 -> indistinguibles
+  Xor14  LW=0.04693 RW=0.02225 ratio=2.109x p_welch=0.3550 p_holm=0.7099 p_perm=0.4678 -> indistinguibles
+  Xor28  LW=0.87355 RW=0.82400 ratio=1.060x p_welch=0.1703 p_holm=0.6814 p_perm=0.1693 -> indistinguibles
+  VEREDICTO T3: SIN VEREDICTO: TAREAS NO RESUELTAS POR EL TECHO (el texto habria sido: LA TAU LIQUIDA NO PAGA sobre el cableado de la mosca en estas tareas: gana 0, empata 4, pierde 0)
+
+T4  A contra F: memoria liquida contra la misma sin liquidez
+  Rec4   A=0.00124 F=0.14378 ratio=0.009x p_welch=0.0000 p_holm=0.0000 p_perm=0.0000 -> 1 MEJOR
+  Rec10  A=0.20862 F=0.27650 ratio=0.755x p_welch=0.0000 p_holm=0.0000 p_perm=0.0000 -> 1 MEJOR
+  Xor14  A=0.10148 F=0.96084 ratio=0.106x p_welch=0.0000 p_holm=0.0000 p_perm=0.0000 -> 1 MEJOR
+  Xor28  A=0.87903 F=0.99715 ratio=0.882x p_welch=0.0001 p_holm=0.0001 p_perm=0.0000 -> 1 MEJOR
+  VEREDICTO T4: SIN VEREDICTO: TAREAS NO RESUELTAS POR EL TECHO (el texto habria sido: la liquidez de la memoria paga: A le gana a F en 4/4)
+
+I1  LS contra RS: tau liquida contra tau fija sobre el shuffle (informativo)
+  Rec4   LS=0.00109 RS=0.00092 ratio=1.191x p_welch=0.3047 p_holm=1.0000 p_perm=0.3082 -> indistinguibles
+  Rec10  LS=0.20318 RS=0.20226 ratio=1.005x p_welch=0.8629 p_holm=1.0000 p_perm=0.8622 -> indistinguibles
+  Xor14  LS=0.04413 RS=0.02659 ratio=1.659x p_welch=0.4253 p_holm=1.0000 p_perm=0.5171 -> indistinguibles
+  Xor28  LS=0.86882 RS=0.85979 ratio=1.010x p_welch=0.7559 p_holm=1.0000 p_perm=0.7536 -> indistinguibles
+  VEREDICTO I1: informativo: mejor 0, indistinguible 4, peor 0
+
+RESUMEN_VEREDICTOS {"I1": "informativo: mejor 0, indistinguible 4, peor 0", "T1": "SIN VEREDICTO: TAREAS NO RESUELTAS POR EL TECHO (el texto habria sido: EL CABLEADO CONGELADO NO APORTA sobre el ruido en estas tareas: le gana solo en 0/4)", "T2a": "SIN VEREDICTO: TAREAS NO RESUELTAS POR EL TECHO (el texto habria sido: PAGA LA SPARSITY, NO LA MOSCA: indistinguibles en 4/4)", "T2b": "SIN VEREDICTO: TAREAS NO RESUELTAS POR EL TECHO (el texto habria sido: PAGA LA SPARSITY, NO LA MOSCA: indistinguibles en 4/4)", "T3": "SIN VEREDICTO: TAREAS NO RESUELTAS POR EL TECHO (el texto habria sido: LA TAU LIQUIDA NO PAGA sobre el cableado de la mosca en estas tareas: gana 0, empata 4, pierde 0)", "T4": "SIN VEREDICTO: TAREAS NO RESUELTAS POR EL TECHO (el texto habria sido: la liquidez de la memoria paga: A le gana a F en 4/4)"}

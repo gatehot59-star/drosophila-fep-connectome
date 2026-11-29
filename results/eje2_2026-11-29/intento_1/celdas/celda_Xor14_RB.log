@@ -1,0 +1,24 @@
+# celda tarea=Xor14 brazo=RB :: react recurrente SparseLTC, W aleatorio denso rho 0.9, tau fija heterogenea, congelado
+# {"batch": 64, "cpu": "INTEL(R) XEON(R) PLATINUM 8573C", "device": "cpu", "eval_n": 2000, "fecha_utc": "2026-11-29T22:56:18Z", "git_sha": "17f0d0393999e66849c285db5d304678b91ed50f", "h_m": 8, "h_r": 26, "hilos_torch": 2, "lr": 0.001, "maquina": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39", "md5_motivo": "eb6e53e047c864a46c56bf38b397d289", "md5_script": "f8b10037e70dfe897ff2d841077419b4", "motivo_fuente": {"annot_sha": "17fc57722002e1a7d38cdd0c89ac382bf92718da", "columna_peso": "Excitatory x Connectivity", "md5_annot": "719904abad876c68ace1b5690c9b9b63", "md5_brazo_w_json": "690052d9b356c0896ee99c39f46c237c", "md5_parquet": "3d802fd542b5d18570ba1ba0bb0abed9", "seleccion": "verbatim de brazo_w.py (titan-brazo-w, 23-ago; brain-env 2-oct)"}, "numpy": "2.5.3", "pasos": 2000, "python": "3.12.3", "rho": 0.9, "run_id": "46320313761", "semillas": 20, "tau_media": 0.11969740197836441, "tau_rango": [0.06, 0.18], "tau_seed": 119, "torch": "2.10.0+cpu", "vh_seed": 120, "vx_seed": 123}
+semilla=0 mse=0.014971910044550896 entrenables=619/697 seg=33.5 guardas={"radio_crudo": 0.6399916234894079, "radio_post": 0.8999999941828164}
+semilla=1 mse=0.010658400133252144 entrenables=619/697 seg=32.4 guardas={"radio_crudo": 0.6518394949487996, "radio_post": 0.8999999997681969}
+semilla=2 mse=0.04917572811245918 entrenables=619/697 seg=32.2 guardas={"radio_crudo": 0.6269489823457676, "radio_post": 0.9000000012971897}
+semilla=3 mse=0.01042329054325819 entrenables=619/697 seg=31.7 guardas={"radio_crudo": 0.5796458258113043, "radio_post": 0.9000000006006067}
+semilla=4 mse=0.02020542323589325 entrenables=619/697 seg=31.6 guardas={"radio_crudo": 0.5671121301129759, "radio_post": 0.9000000073856748}
+semilla=5 mse=0.01968860626220703 entrenables=619/697 seg=31.6 guardas={"radio_crudo": 0.5582947643907292, "radio_post": 0.9000000148270377}
+semilla=6 mse=0.06909102201461792 entrenables=619/697 seg=31.4 guardas={"radio_crudo": 0.5814245003565721, "radio_post": 0.8999999889990282}
+semilla=7 mse=0.006077551282942295 entrenables=619/697 seg=31.4 guardas={"radio_crudo": 0.6401933217605809, "radio_post": 0.9000000017808395}
+semilla=8 mse=0.05052308365702629 entrenables=619/697 seg=32.1 guardas={"radio_crudo": 0.6328453260274528, "radio_post": 0.9000000084656308}
+semilla=9 mse=0.008239788934588432 entrenables=619/697 seg=31.9 guardas={"radio_crudo": 0.5448388272728673, "radio_post": 0.9000000037909651}
+semilla=10 mse=0.01590971276164055 entrenables=619/697 seg=32.0 guardas={"radio_crudo": 0.558006437696005, "radio_post": 0.8999999998533832}
+semilla=11 mse=0.00664486363530159 entrenables=619/697 seg=31.7 guardas={"radio_crudo": 0.758774015631887, "radio_post": 0.8999999987486562}
+semilla=12 mse=0.022272005677223206 entrenables=619/697 seg=31.7 guardas={"radio_crudo": 0.6047310467438379, "radio_post": 0.899999991175573}
+semilla=13 mse=0.006747303530573845 entrenables=619/697 seg=32.1 guardas={"radio_crudo": 0.5092357829320835, "radio_post": 0.899999999670382}
+semilla=14 mse=0.008942406624555588 entrenables=619/697 seg=32.7 guardas={"radio_crudo": 0.6363841977552329, "radio_post": 0.8999999971591587}
+semilla=15 mse=0.008141008205711842 entrenables=619/697 seg=32.3 guardas={"radio_crudo": 0.56200030977313, "radio_post": 0.9000000023965739}
+semilla=16 mse=0.031903356313705444 entrenables=619/697 seg=31.8 guardas={"radio_crudo": 0.5882786181257242, "radio_post": 0.8999999886219524}
+semilla=17 mse=0.009727131575345993 entrenables=619/697 seg=31.7 guardas={"radio_crudo": 0.5795221643275421, "radio_post": 0.8999999966576981}
+semilla=18 mse=0.08341817557811737 entrenables=619/697 seg=31.8 guardas={"radio_crudo": 0.6744542875869728, "radio_post": 0.9000000041064402}
+semilla=19 mse=0.02861216478049755 entrenables=619/697 seg=32.3 guardas={"radio_crudo": 0.6897964531301471, "radio_post": 0.9000000007971889}
+RESUMEN tarea=Xor14 brazo=RB mean=0.024069 sd=0.022219 n=20 minutos=10.7
+FIN_CELDA
