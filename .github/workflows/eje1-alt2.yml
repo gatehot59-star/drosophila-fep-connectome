@@ -1,0 +1,123 @@
+name: eje1-instrumento-alt2
+# 2026-11-29. SELLO-INSTRUMENTO-ALT2.md: 12 ensayos de 10 s de R01 (A: semillas 1001-1006, B: 1011-1016), control de
+# reproduccion contra el humo del 2026-11-03 y aplicacion del instrumento sellado. Cada intento escribe solo en
+# results/eje1_2026-11-29/alt2_intento_<N>.
+on:
+  push:
+    branches: ["titan/eje1-aplicabilidad-2026-11-29"]
+    paths: ["tools/eje1/CORRER_ALT2"]
+permissions:
+  contents: write
+concurrency:
+  group: eje1-alt2
+  cancel-in-progress: false
+env:
+  DEPS: numpy==2.5.3 pandas==3.0.5 scipy==1.18.1 pyarrow==25.0.1
+  LIFDEPS: brian2==2.10.1 cython==3.1.3 joblib==1.6.0
+  SHIU: https://raw.githubusercontent.com/philshiu/Drosophila_brain_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960
+  MANIFIESTO_SHA: 267ca1d0820193fff08a79875a1d1bd6a36d8633e203db9e0ee3d7304c5e3dd9
+  MANIFIESTO_RUTA: results/a1_2026-11-03/prueba_1/manifiesto_a1.json
+  L: /tmp/e1alt2
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  PYTHONUNBUFFERED: "1"
+jobs:
+  alt2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: intento y entradas fijadas
+        id: intento
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$L"
+          exec > >(tee "$L/intento.log") 2>&1
+          printf 'SOURCE_COMMIT '; git rev-parse HEAD
+          N=$(sed -n 's/^intento=\([0-9][0-9]*\)$/\1/p' tools/eje1/CORRER_ALT2 | head -1)
+          if [ -z "$N" ]; then echo 'REFUSE: CORRER_ALT2 no dice intento=N'; exit 4; fi
+          D="results/eje1_2026-11-29/alt2_intento_$N"
+          if [ -e "$D" ]; then echo "REFUSE: $D ya existe"; exit 4; fi
+          mkdir -p "$D"
+          echo "$D" > /tmp/e1alt2_propio
+          echo "D=$D" >> "$GITHUB_ENV"
+          test -f tools/eje1/SELLO-INSTRUMENTO-ALT2.md
+          echo "$MANIFIESTO_SHA  $MANIFIESTO_RUTA" | sha256sum --check -
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12.14"
+      - name: dependencias y entradas fijadas
+        id: datos
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee "$L/datos.log") 2>&1
+          python -m pip install $DEPS $LIFDEPS
+          python -m pip freeze > "$L/pip_freeze.txt"
+          { nproc; free -m; python --version; uname -a; } > "$L/maquina.txt" 2>&1
+          mkdir -p /tmp/in/shiu
+          curl -fsSL --retry 2 --max-time 300 -o /tmp/in/connectivity.parquet "$SHIU/Connectivity_783.parquet"
+          curl -fsSL --retry 2 --max-time 300 -o /tmp/in/completeness.csv "$SHIU/Completeness_783.csv"
+          curl -fsSL --retry 2 --max-time 300 -o /tmp/in/shiu/model.py "$SHIU/model.py"
+          printf '%s\n' \
+            'efeb23fb99098e9c390f6869969b2a121a2ee92c833cfc45ecb2c1d8e1af0347  /tmp/in/connectivity.parquet' \
+            'bbb847a4cc2caaa7a16349722d220c087317b946d148d4d592d94d250617a311  /tmp/in/completeness.csv' \
+            'fc45837d7122c6ce2a7f3f2f23c515992e4b232aadb919efabb72337fac88e4e  /tmp/in/shiu/model.py' \
+            | sha256sum --check -
+      - name: prueba del instrumento
+        id: prueba
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee "$L/prueba_correlograma.log") 2>&1
+          python tools/eje1/correlograma.py --prueba
+      - name: control de reproduccion (R01 B 900, 1 s, contra el humo del 2026-11-03)
+        id: repro
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee "$L/reproduccion.log") 2>&1
+          python tools/eje1/dump_largo.py --manifiesto "$MANIFIESTO_RUTA" --sha-manifiesto "$MANIFIESTO_SHA" --sujeto R01 --regimen B --semilla 900 --segundos 1 --shiu /tmp/in/shiu --comp /tmp/in/completeness.csv --conn /tmp/in/connectivity.parquet --nombre repro_B_900 --salida /tmp/repro
+          SHA=$(python -c "import json;print(json.load(open('/tmp/repro/repro_B_900.meta.json'))['espigas_sha256'])")
+          echo "HUELLA_NUEVA $SHA"
+          case "$SHA" in fe00b8c895f58703*) echo 'REPRODUCCION OK: coincide con fe00b8c895f58703 del humo';; *) echo "REPRODUCCION FALLA: se esperaba fe00b8c895f58703 y salio $SHA"; exit 5;; esac
+      - name: doce ensayos de 10 s
+        id: ensayos
+        shell: bash
+        run: |
+          set -uo pipefail
+          exec > >(tee "$L/ensayos.log") 2>&1
+          for S in 1001 1002 1003 1004 1005 1006; do
+            python tools/eje1/dump_largo.py --manifiesto "$MANIFIESTO_RUTA" --sha-manifiesto "$MANIFIESTO_SHA" --sujeto R01 --regimen A --semilla $S --segundos 10 --shiu /tmp/in/shiu --comp /tmp/in/completeness.csv --conn /tmp/in/connectivity.parquet --nombre A__$S --salida "$D/espigas" || echo "FALLO A $S"
+          done
+          for S in 1011 1012 1013 1014 1015 1016; do
+            python tools/eje1/dump_largo.py --manifiesto "$MANIFIESTO_RUTA" --sha-manifiesto "$MANIFIESTO_SHA" --sujeto R01 --regimen B --semilla $S --segundos 10 --shiu /tmp/in/shiu --comp /tmp/in/completeness.csv --conn /tmp/in/connectivity.parquet --nombre B__$S --salida "$D/espigas" || echo "FALLO B $S"
+          done
+          ls -l "$D/espigas"
+          test "$(ls "$D"/espigas/*.npz | wc -l)" -eq 12
+      - name: aplicar el instrumento sellado
+        id: aplicar
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee "$L/aplicar.log") 2>&1
+          python tools/eje1/correlograma2.py --espigas "$D/espigas" --parquet /tmp/in/connectivity.parquet --salida "$D/resultado.json"
+      - name: conservar el intento
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f /tmp/e1alt2_propio ]; then echo 'Sin directorio propio'; exit 0; fi
+          D=$(cat /tmp/e1alt2_propio)
+          cp "$L"/*.log "$L"/*.txt "$D"/ 2>/dev/null || true
+          printf 'run=%s dir=%s fuente=%s job=%s intento=%s datos=%s prueba=%s repro=%s ensayos=%s aplicar=%s\n' \
+            "$GITHUB_RUN_ID" "$D" "$GITHUB_SHA" "${{ job.status }}" "${{ steps.intento.outcome }}" "${{ steps.datos.outcome }}" \
+            "${{ steps.prueba.outcome }}" "${{ steps.repro.outcome }}" "${{ steps.ensayos.outcome }}" "${{ steps.aplicar.outcome }}" > "$D/RESULTADO.txt"
+          (cd "$D" && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$D"
+          git commit -q -m "medicion(eje1): instrumento alternativo, segundo intento en $D, run $GITHUB_RUN_ID" || true
+          git pull -q --rebase --autostash origin "$GITHUB_REF_NAME"
+          git push -q origin HEAD:"$GITHUB_REF_NAME"
