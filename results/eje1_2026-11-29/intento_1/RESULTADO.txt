@@ -1,0 +1,1 @@
+run=46314909001 dir=results/eje1_2026-11-29/intento_1 fuente=0fdbd01fbd747bc2a136383961ef04378b828537 job=failure intento=success censo=failure prueba=skipped espigas=skipped analisis=skipped
