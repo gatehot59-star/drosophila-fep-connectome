@@ -1,0 +1,34 @@
+{
+ "auc": 0.6005,
+ "ic95": [
+  0.5968,
+  0.6042
+ ],
+ "pares_no_arista": 482559,
+ "pares_positivos": 26315,
+ "por_ensayo": {
+  "H2__C__C_11__900": {
+   "auc": 0.5709,
+   "pares": 195,
+   "positivas": 33
+  },
+  "R01__A__C0__900": {
+   "auc": 0.6136,
+   "pares": 442724,
+   "positivas": 20843
+  },
+  "R01__B__C0__900": {
+   "auc": 0.556,
+   "pares": 30767,
+   "positivas": 2631
+  },
+  "R01__B__C0__901": {
+   "auc": 0.5591,
+   "pares": 35188,
+   "positivas": 2808
+  }
+ },
+ "veredicto": "SIN_DECIDIR",
+ "z_mediana_no_aristas": 0.025,
+ "z_mediana_positivas": 0.365
+}
