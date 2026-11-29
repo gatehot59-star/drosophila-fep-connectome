@@ -1,0 +1,174 @@
+name: eje2-temporal
+
+# 2026-11-29. SELLO-EJE2-TEMPORAL.md: cuatro tareas temporales (Rec4, Rec10, Xor14, Xor28) x ocho brazos del banco
+# recurrente, 20 semillas por celda. El job humo corre los tres controles previos; si falla, la matriz no corre.
+# Cada intento escribe solo en results/eje2_2026-11-29/intento_<N>. El resultado crudo lo commitea el propio runner,
+# porque el texto de un log de Actions no se puede leer desde afuera.
+on:
+  push:
+    branches:
+      - 'titan/eje2-temporal-2026-11-29'
+    paths:
+      - 'tools/eje2/CORRER'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eje2-temporal
+  cancel-in-progress: false
+
+jobs:
+  humo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: intento y negativa a repetir
+        shell: bash
+        run: |
+          set -euo pipefail
+          N=$(sed -n 's/^intento=\([0-9][0-9]*\)$/\1/p' tools/eje2/CORRER | head -1)
+          if [ -z "$N" ]; then echo 'REFUSE: CORRER no dice intento=N'; exit 4; fi
+          D="results/eje2_2026-11-29/intento_$N"
+          if [ -e "$D" ]; then echo "REFUSE: $D ya existe"; exit 4; fi
+          test -f tools/eje2/SELLO-EJE2-TEMPORAL.md
+          test -f tools/brazo_s/motivo26.json
+          mkdir -p "$D/humo"
+          echo "D=$D" >> "$GITHUB_ENV"
+      - name: entorno (torch 2.10.0+cpu como el banco anterior)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/python -m pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch==2.10.0+cpu
+          /tmp/venv/bin/python -m pip install --quiet numpy==2.5.3 scipy==1.18.1
+      - name: control 1, humo de los generadores
+        id: c1
+        shell: bash
+        run: |
+          set -euo pipefail
+          /tmp/venv/bin/python tools/eje2/humo_tareas.py 2>&1 | tee "$D/humo/humo_tareas.log"
+      - name: control 2, equivalencia con el banco anterior (Gated RW, 2 semillas)
+        id: c2
+        shell: bash
+        run: |
+          set -euo pipefail
+          /tmp/venv/bin/python tools/eje2/brazo_s_temporal.py --tarea Gated --brazo RW --motivo tools/brazo_s/motivo26.json --semillas 2 --out /tmp/eq.json 2>&1 | tee "$D/humo/equivalencia.log"
+          /tmp/venv/bin/python - <<'PY' 2>&1 | tee -a "$D/humo/equivalencia.log"
+          import json
+          nuevo = json.load(open('/tmp/eq.json'))['mse']
+          ref = json.load(open('results/brazo_s_recurrente_2026-10-11/celdas/celda_Gated_RW.json'))['mse'][:2]
+          rel = [abs(a - b) / abs(b) for a, b in zip(nuevo, ref)]
+          print('EQUIVALENCIA nuevo=%s ref=%s rel=%s' % (nuevo, ref, rel))
+          raise SystemExit(0 if max(rel) <= 1e-3 else 5)
+          PY
+      - name: control 3b, el agregador da los tres veredictos sinteticos
+        id: c3
+        shell: bash
+        run: |
+          set -euo pipefail
+          /tmp/venv/bin/python tools/eje2/agregar_temporal.py --prueba 2>&1 | tee "$D/humo/agregador_prueba.log"
+      - name: conservar el humo
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'run=%s dir=%s fuente=%s humo_job=%s c1=%s c2=%s c3=%s\n' "$GITHUB_RUN_ID" "$D" "$GITHUB_SHA" "${{ job.status }}" "${{ steps.c1.outcome }}" "${{ steps.c2.outcome }}" "${{ steps.c3.outcome }}" > "$D/humo/RESULTADO_HUMO.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$D"
+          git commit -q -m "medicion(eje2): humo del intento en $D, run $GITHUB_RUN_ID" || true
+          git pull -q --rebase origin "$GITHUB_REF_NAME"
+          git push -q origin HEAD:"$GITHUB_REF_NAME"
+
+  celda:
+    needs: humo
+    name: celda ${{ matrix.tarea }} ${{ matrix.brazo }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        tarea: [Rec4, Rec10, Xor14, Xor28]
+        brazo: [A, F, RB, RW, RS, LB, LW, LS]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: entorno
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/python -m pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch==2.10.0+cpu
+          /tmp/venv/bin/python -m pip install --quiet numpy==2.5.3
+      - name: correr la celda
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          /tmp/venv/bin/python tools/eje2/brazo_s_temporal.py --tarea "${{ matrix.tarea }}" --brazo "${{ matrix.brazo }}" --motivo tools/brazo_s/motivo26.json --semillas 20 --out "out/celda_${{ matrix.tarea }}_${{ matrix.brazo }}.json" 2>&1 | tee "out/celda_${{ matrix.tarea }}_${{ matrix.brazo }}.log"
+      - name: subir la celda
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: celda-${{ matrix.tarea }}-${{ matrix.brazo }}
+          path: out/
+          if-no-files-found: warn
+          retention-days: 30
+
+  agregar:
+    needs: celda
+    if: always() && needs.humo.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: checkout de la rama
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+      - name: bajar las celdas
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: celda-*
+          merge-multiple: true
+          path: celdas
+      - name: entorno
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/python -m pip install --quiet numpy==2.5.3 scipy==1.18.1
+      - name: agregar y aplicar las reglas selladas
+        shell: bash
+        run: |
+          set -euo pipefail
+          N=$(sed -n 's/^intento=\([0-9][0-9]*\)$/\1/p' tools/eje2/CORRER | head -1)
+          D="results/eje2_2026-11-29/intento_$N"
+          mkdir -p "$D/celdas"
+          cp celdas/* "$D/celdas/" || true
+          /tmp/venv/bin/python tools/eje2/agregar_temporal.py --celdas celdas --json "$D/resultados.json" 2>&1 | tee "$D/run.log"
+          echo "D=$D" >> "$GITHUB_ENV"
+      - name: commitear el resultado crudo
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/eje2_2026-11-29
+          git commit -q -m "medicion(eje2): resultado crudo del run $GITHUB_RUN_ID, escrito por el runner" || true
+          git pull -q --rebase origin "$GITHUB_REF_NAME"
+          git push -q origin HEAD:"$GITHUB_REF_NAME"
