@@ -1,4 +1,4 @@
-# 2026-11-29-013 · Qué se refutó, qué se trabó y qué quedó a medias en la mosca y en DualBrain: 15 líneas refutadas, 12 sin decidir, 20 escritas y nunca corridas, y el contexto vivo está atrasado
+# 2026-11-29-013 · Qué se refutó, qué se trabó y qué quedó a medias en la mosca y en DualBrain: lo que mide cada refutación, lo que faltó en lo no decidido, y el contexto vivo está atrasado
 
 ## 1. Pedido
 
@@ -6,7 +6,7 @@
 
 ## 2. Herramientas y máquina
 
-Tres agentes lectores (explore) leyeron en GitHub y ClickUp: `CONTEXTO-drosophila-fep.md`, `CONTEXTO-motor.md`, `CONTEXTO-005-EN-CURSO.md`, `ARRANQUE-NUEVO-CHAT.md`, 22 respuestas de octubre y noviembre del conectoma, y en `dualbrain` `ANALISIS.md`, cuatro archivos de estado, 13 respuestas y seis Docs de ClickUp. Listaron PRs e issues abiertos. Nada se escribió salvo este archivo. **Yo no releí los archivos fuente uno por uno**: lo que sigue es lo que los lectores informaron, con la cifra que citaron.
+Tres agentes lectores (explore) leyeron en GitHub y ClickUp: `CONTEXTO-drosophila-fep.md`, `CONTEXTO-motor.md`, `CONTEXTO-005-EN-CURSO.md`, `ARRANQUE-NUEVO-CHAT.md`, 22 respuestas de octubre y noviembre del conectoma, y en `dualbrain` `ANALISIS.md`, cuatro archivos de estado, 13 respuestas y seis Docs de ClickUp. Listaron PRs e issues abiertos. Nada se escribió salvo este archivo. **Yo no releí los archivos fuente uno por uno**: lo que sigue es lo que los lectores informaron, con la cifra que citaron. No conté cuántas hipótesis hay en cada categoría.
 
 ## 3. Refutado, y por qué
 
@@ -18,7 +18,7 @@ Tres agentes lectores (explore) leyeron en GitHub y ClickUp: `CONTEXTO-drosophil
 - **H_FRENO**: los siete mecanismos previstos descartados; a dos saltos las vías contralaterales aportan 0,4 a 0,9 % y el detector bilateral menos de 0,1 %.
 - **Mosca entera**: H_ENTERA_MN9 sin umbral (15/40 y 3/40 barajados igualan o superan al real); H_UMB_GANA (−0,034); H_ENTERA_LIQ degenerada (tasa y líquida terminan en el mismo punto fijo, max|dr| = 4,55e−07).
 - **Memoria dura con DBC3**: con 120 pasos ni DBC3 ni LSTM aprenden; la máquina de estados de dos líneas les gana (0,7663 contra 0,68). No distingue incapacidad de falta de entrenamiento (400 iteraciones).
-- **Entrada por tipos, líneas etiquetadas, gate de dbc3-live**: no pagan en la tarea de la mosca; las etiquetadas dependan de un supuesto de entrada a LPLC2.
+- **Entrada por tipos, líneas etiquetadas, gate de dbc3-live**: no pagan en la tarea de la mosca; las etiquetadas dependían de un supuesto de entrada a LPLC2.
 - **Del motor**: más memoria no mejora MultiCue (con h_m=5 pierde 0,42×, 0,25× y 0,59× contra GRU, LSTM y MinGRU); el gate vectorial no es mejor en general (gana 2/4); zero-init (8 pruebas, ninguna significativa); `LiquidRealCell` es `LiquidCell` más un bias de 8 parámetros; bias de flujo desaparece a n=20 (p=0,797); el escape no detecta aproximación (selectividad 1,04×, 13.026 aristas y cero inhibitorias); «la vía reactiva no necesita entrenarse» dio 2,19× a 14,26× peor, pero congeló pesos aleatorios, no cableados: midió el nulo.
 - **HLC-4 v2.1**: con cero cómputo y una plantilla compartida dio SOSTENIDA 20/20; no distingue plantilla de cómputo y medía donde la suma no se calcula. **HLC-2 original con BitNet**: la suma exacta cae a 2,54 %.
 - **Predictor de 17 relevos (7/7)**: abandonado como predictor primario; ajuste retrospectivo, permutación compartida p≈ 0,14 y una línea base llega a 6/7.
@@ -67,4 +67,4 @@ Tres agentes lectores (explore) leyeron en GitHub y ClickUp: `CONTEXTO-drosophil
 - Que cada cifra coincida con el archivo fuente: vienen de tres lectores, no de mi lectura.
 - Las respuestas de ramas (78) y las de agosto no incluidas.
 - Estado actual de Kaggle y de Actions.
-- Contradicción menor: una fila del lector cita un archivo con nombre distinto al real; no cambia ninguna cifra.
+- Una fila de un lector cita un archivo con nombre distinto al real; no cambia ninguna cifra.
