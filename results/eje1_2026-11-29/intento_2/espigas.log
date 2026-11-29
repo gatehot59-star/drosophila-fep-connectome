@@ -1,0 +1,13 @@
+DUMP R01|B|C0|900 estado=OK total=5154 sha=fe00b8c895f58703 capturas=1 seg=32.179
+DUMP R01|B|C0|901 estado=OK total=5804 sha=ee2fa9806a0de8e0 capturas=1 seg=5.379
+DUMP R01|A|C0|900 estado=OK total=33992 sha=90e67662af09d758 capturas=1 seg=5.44
+DUMP H2|C|C_11|900 estado=OK total=436 sha=39e101b93767e026 capturas=1 seg=13.232
+total 136
+-rw-r--r-- 1 runner runner   743 Nov 29 22:00 H2__C__C_11__900.meta.json
+-rw-r--r-- 1 runner runner  1749 Nov 29 22:00 H2__C__C_11__900.npz
+-rw-r--r-- 1 runner runner  1781 Nov 29 22:00 R01__A__C0__900.meta.json
+-rw-r--r-- 1 runner runner 79736 Nov 29 22:00 R01__A__C0__900.npz
+-rw-r--r-- 1 runner runner  1782 Nov 29 22:00 R01__B__C0__900.meta.json
+-rw-r--r-- 1 runner runner 15406 Nov 29 22:00 R01__B__C0__900.npz
+-rw-r--r-- 1 runner runner  1781 Nov 29 22:00 R01__B__C0__901.meta.json
+-rw-r--r-- 1 runner runner 17211 Nov 29 22:00 R01__B__C0__901.npz

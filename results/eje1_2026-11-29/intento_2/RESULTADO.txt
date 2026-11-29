@@ -1,0 +1,1 @@
+run=46315149315 dir=results/eje1_2026-11-29/intento_2 fuente=75ac6a64814bbef51e0dc76add2cb30efea00979 job=success intento=success censo=success prueba=success espigas=success analisis=success

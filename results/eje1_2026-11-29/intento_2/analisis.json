@@ -1,0 +1,50 @@
+{
+ "descriptivo_todas_las_neuronas": {
+  "fraccion_cv_menor_igual_0_5": 0.45692883895131087,
+  "n": 1068
+ },
+ "fraccion_cv_menor_igual_0_5": 0.04145077720207254,
+ "invalidos": [],
+ "min_espigas": 10,
+ "n_relevos_elegibles": 386,
+ "por_ensayo": [
+  {
+   "cv_relevos_mediana": 0.7133499426892129,
+   "cv_todas_mediana": 0.5982926200963873,
+   "cv_x": 0.8122973006148787,
+   "ensayo": "H2__C__C_11__900",
+   "espigas_total": 436,
+   "n_relevo_elegibles": 2,
+   "n_todas_elegibles": 15
+  },
+  {
+   "cv_relevos_mediana": 0.9193362174694456,
+   "cv_todas_mediana": 0.36570445908884475,
+   "cv_x": 0.4607740625325971,
+   "ensayo": "R01__A__C0__900",
+   "espigas_total": 33992,
+   "n_relevo_elegibles": 106,
+   "n_todas_elegibles": 676
+  },
+  {
+   "cv_relevos_mediana": 0.8935631456528551,
+   "cv_todas_mediana": 0.8415755780412149,
+   "cv_x": 1.1894217776697642,
+   "ensayo": "R01__B__C0__900",
+   "espigas_total": 5154,
+   "n_relevo_elegibles": 139,
+   "n_todas_elegibles": 182
+  },
+  {
+   "cv_relevos_mediana": 0.9011754412925072,
+   "cv_todas_mediana": 0.8615603631862735,
+   "cv_x": 1.2489542885471112,
+   "ensayo": "R01__B__C0__901",
+   "espigas_total": 5804,
+   "n_relevo_elegibles": 139,
+   "n_todas_elegibles": 195
+  }
+ ],
+ "umbral_cv": 0.5,
+ "veredicto": "NO_APLICA"
+}
