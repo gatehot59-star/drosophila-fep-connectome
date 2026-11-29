@@ -1,0 +1,5 @@
+Rec4 forma=True mascara=True relacion=True dominio=True marca=True trivial=0.3331(esperado 0.3333) PASS
+Rec10 forma=True mascara=True relacion=True dominio=True marca=True trivial=0.3334(esperado 0.3333) PASS
+Xor14 forma=True mascara=True relacion=True dominio=True marca=True trivial=1.0000(esperado 1.0000) PASS
+Xor28 forma=True mascara=True relacion=True dominio=True marca=True trivial=1.0000(esperado 1.0000) PASS
+HUMO_TAREAS PASS

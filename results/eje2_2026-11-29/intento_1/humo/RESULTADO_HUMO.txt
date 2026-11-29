@@ -1,0 +1,1 @@
+run=46320313761 dir=results/eje2_2026-11-29/intento_1 fuente=17f0d0393999e66849c285db5d304678b91ed50f humo_job=success c1=success c2=success c3=success
