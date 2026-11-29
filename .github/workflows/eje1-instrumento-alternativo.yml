@@ -1,0 +1,85 @@
+name: eje1-instrumento-alternativo
+# 2026-11-29. Aplica el instrumento sellado en tools/eje1/SELLO-INSTRUMENTO-ALTERNATIVO.md a los cuatro trenes de espigas
+# del intento 2 (sin simular de nuevo). Cada intento escribe solo en results/eje1_2026-11-29/alt_intento_<N>.
+on:
+  push:
+    branches: ["titan/eje1-aplicabilidad-2026-11-29"]
+    paths: ["tools/eje1/CORRER_ALT"]
+permissions:
+  contents: write
+concurrency:
+  group: eje1-alt
+  cancel-in-progress: false
+env:
+  SHIU: https://raw.githubusercontent.com/philshiu/Drosophila_brain_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960
+  L: /tmp/e1alt
+  OPENBLAS_NUM_THREADS: "1"
+  PYTHONUNBUFFERED: "1"
+jobs:
+  alt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: intento y entradas fijadas
+        id: intento
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$L"
+          exec > >(tee "$L/intento.log") 2>&1
+          printf 'SOURCE_COMMIT '; git rev-parse HEAD
+          N=$(sed -n 's/^intento=\([0-9][0-9]*\)$/\1/p' tools/eje1/CORRER_ALT | head -1)
+          if [ -z "$N" ]; then echo 'REFUSE: CORRER_ALT no dice intento=N'; exit 4; fi
+          D="results/eje1_2026-11-29/alt_intento_$N"
+          if [ -e "$D" ]; then echo "REFUSE: $D ya existe"; exit 4; fi
+          mkdir -p "$D"
+          echo "$D" > /tmp/e1alt_propio
+          echo "D=$D" >> "$GITHUB_ENV"
+          test -f tools/eje1/SELLO-INSTRUMENTO-ALTERNATIVO.md
+          (cd results/eje1_2026-11-29/intento_2 && grep 'espigas/.*npz' SHA256SUMS.txt | sha256sum --check -)
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12.14"
+      - name: dependencias y parquet fijado
+        id: datos
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee "$L/datos.log") 2>&1
+          python -m pip install numpy==2.5.3 scipy==1.18.1 pyarrow==25.0.1
+          python -m pip freeze > "$L/pip_freeze.txt"
+          curl -fsSL --retry 2 --max-time 300 -o /tmp/connectivity.parquet "$SHIU/Connectivity_783.parquet"
+          echo 'efeb23fb99098e9c390f6869969b2a121a2ee92c833cfc45ecb2c1d8e1af0347  /tmp/connectivity.parquet' | sha256sum --check -
+      - name: prueba del instrumento
+        id: prueba
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee "$L/prueba_correlograma.log") 2>&1
+          python tools/eje1/correlograma.py --prueba
+      - name: aplicar el instrumento sellado
+        id: aplicar
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee "$L/aplicar.log") 2>&1
+          python tools/eje1/correlograma.py --espigas results/eje1_2026-11-29/intento_2/espigas --parquet /tmp/connectivity.parquet --salida "$D/resultado.json"
+      - name: conservar el intento
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f /tmp/e1alt_propio ]; then echo 'Sin directorio propio'; exit 0; fi
+          D=$(cat /tmp/e1alt_propio)
+          cp "$L"/*.log "$L"/*.txt "$D"/ 2>/dev/null || true
+          printf 'run=%s dir=%s fuente=%s job=%s intento=%s datos=%s prueba=%s aplicar=%s\n' \
+            "$GITHUB_RUN_ID" "$D" "$GITHUB_SHA" "${{ job.status }}" "${{ steps.intento.outcome }}" "${{ steps.datos.outcome }}" \
+            "${{ steps.prueba.outcome }}" "${{ steps.aplicar.outcome }}" > "$D/RESULTADO.txt"
+          (cd "$D" && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$D"
+          git commit -q -m "medicion(eje1): instrumento alternativo en $D, run $GITHUB_RUN_ID" || true
+          git pull -q --rebase --autostash origin "$GITHUB_REF_NAME"
+          git push -q origin HEAD:"$GITHUB_REF_NAME"
