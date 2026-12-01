@@ -1,0 +1,52 @@
+C0 cabecera del motor: md5 6199c45246ad48e2ff4261654f705069 VERDE
+C1 datos: 30 md5 VERDE
+C4 sonda del instrumento: VERDE {"c_vs_numpy_logits": 7.152557373046875e-07, "c_vs_numpy_estado": 4.842877388000488e-08, "cabeza_recuperada_vs_logits": 5.468310591005832e-07, "cabeza_recuperada_vs_numpy": 2.682209014892578e-07, "pasos": 279}
+rasgos listos: 30 archivos, rms de referencia 0.002067, 0.7 s
+condicion K0 lista, 81.2 s
+condicion K1 lista, 161.5 s
+condicion K2 lista, 244.0 s
+condicion K3 lista, 326.0 s
+--- modo A: exactitud balanceada, media de los 6 pares ---
+brazo                    K0       K1       K2       K3
+R                    0.2423   0.1425   0.1009   0.1047
+R_ema                0.6910   0.2219   0.1294   0.1023
+L                    0.2371   0.1425   0.1038   0.1079
+L_ema                0.6699   0.2353   0.1165   0.1018
+N                    0.1869   0.1199   0.0985   0.1043
+N_ema                0.6415   0.2447   0.1268   0.1147
+M                    0.3273   0.1585   0.1082   0.1094
+M_sinmem             0.2048   0.1301   0.1011   0.1048
+M_baraj              0.3433   0.1652   0.0947   0.1112
+  K0: NO_IGUALA        delta=-0.3638 ic95=[-0.3965, -0.3248] sin_motor=R_ema(0.6910) con_motor=M(0.3273) techo=False resoluble=False
+  K1: NO_IGUALA        delta=-0.0862 ic95=[-0.1080, -0.0677] sin_motor=N_ema(0.2447) con_motor=M(0.1585) techo=False resoluble=False
+  K2: SIN_DECIDIR      delta=-0.0212 ic95=[-0.0337, -0.0134] sin_motor=R_ema(0.1294) con_motor=M(0.1082) techo=False resoluble=False
+  K3: IGUALA           delta=-0.0053 ic95=[-0.0166, +0.0022] sin_motor=N_ema(0.1147) con_motor=M(0.1094) techo=False resoluble=False
+  GLOBAL modo A: SIN VEREDICTO (control en rojo: C2_A_misma_carga) (decisiva K0; ninguna condicion discrimina: manda K0)
+--- modo B: AUC, media de los 6 pares ---
+brazo                    K0       K1       K2       K3
+R                    0.5176   0.4991   0.5093   0.5031
+R_ema                0.7500   0.6017   0.4923   0.4918
+L_pred               0.5058   0.5267   0.5104   0.5206
+M_estado             0.5458   0.5259   0.4780   0.5179
+M_pred               0.5073   0.5296   0.4976   0.5239
+M_estado_sinmem      0.5081   0.5005   0.4992   0.5003
+M_pred_sinmem        0.5073   0.5296   0.4976   0.5239
+tpr0 R               0.0083   0.0081   0.0163   0.0107
+tpr0 R_ema           0.0131   0.0052   0.0119   0.0012
+tpr0 L_pred          0.0064   0.0068   0.0079   0.0131
+tpr0 M_estado        0.0259   0.0139   0.0176   0.0162
+tpr0 M_pred          0.0066   0.0051   0.0077   0.0107
+  K0: NO_IGUALA        delta=-0.2042 ic95=[-0.2386, -0.1697] sin_motor=R_ema(0.7500) con_motor=M_estado(0.5458) techo=False resoluble=False
+  K1: SIN_DECIDIR      delta=-0.0721 ic95=[-0.1234, -0.0039] sin_motor=R_ema(0.6017) con_motor=M_pred(0.5296) techo=False resoluble=False
+  K2: SIN_DECIDIR      delta=-0.0128 ic95=[-0.0415, -0.0082] sin_motor=L_pred(0.5104) con_motor=M_pred(0.4976) techo=False resoluble=False
+  K3: IGUALA           delta=+0.0034 ic95=[-0.0015, +0.0160] sin_motor=L_pred(0.5206) con_motor=M_pred(0.5239) techo=False resoluble=False
+  GLOBAL modo B: SIN VEREDICTO (control en rojo: C2_B_misma_carga) (decisiva K0; ninguna condicion discrimina: manda K0)
+control C2_A_misma_carga                 ROJO {"valor": 0.6056737588652482, "umbral": 0.95, "verde": false}
+control C2_B_misma_carga                 ROJO {"valor": 0.5307008331583001, "umbral": 0.99, "verde": false}
+control C3_A_etiquetas_barajadas         VERDE {"valor": 0.0989247311827957, "umbral": 0.2, "verde": true}
+control C3_B_normal_vs_normal            VERDE {"valor": [0.4530560806553245, 0.5001969124133585], "banda": [0.25, 0.75], "verde": true}
+control C5_detector_dentro_del_motor     VERDE {"dif_relativa_max": 4.7406346216988713e-07, "desacuerdo_max": 0.0, "umbral": 0.001, "verde": true}
+control C6_brazos_distintos              VERDE {"dif_min": 0.006318977837921631, "verde": true}
+piso en K0: {"A": {"exactitud_M": 0.3272759856630824, "umbral": 0.9, "cumple": false}, "B": {"brazo": "M_estado", "auc": 0.5457928568928097, "tpr_sin_falsas": 0.025905797101449274, "umbral": [0.95, 0.9], "cumple": false}}
+DECISION DE PRODUCTO: SIN DECISION
+escrito ensayo_ruidoso.json
