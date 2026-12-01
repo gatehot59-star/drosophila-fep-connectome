@@ -1,0 +1,16 @@
+Entrada: los 12 AUC por ensayo de results/eje1_2026-11-29/alt2_intento_1/ (rama titan/eje1-aplicabilidad-2026-11-29, commit 8f80ecd7), segun el lector delegado:
+A 1001..1006: 0.6713 0.6692 0.6736 0.6743 0.6704 0.6723
+B 1011..1016: 0.6257 0.6243 0.6256 0.6250 0.6195 0.6276
+positivas 257441 (regimen A 219508), no-aristas 6867013, AUC global 0.6648, IC95 sellado Hanley-McNeil [0.6636, 0.6659]
+
+Salida (sandbox de ClickUp, scipy 1.18.0):
+regimen A media=0.6719 sd=0.0019 IC95 entre ensayos=[0.6698, 0.6739] min=0.6692
+regimen B media=0.6246 sd=0.0027 IC95 entre ensayos=[0.6217, 0.6275] min=0.6195
+tasa base de aristas=3.61% | peso del regimen A en los positivos=85.3%
+d prima equivalente (supuesto binormal de varianzas iguales)=0.602
+si recupera 10% de las aristas: falsos positivos=3.0% de las no-aristas, precision=11.2%
+si recupera 25% de las aristas: falsos positivos=10.1% de las no-aristas, precision=8.5%
+si recupera 50% de las aristas: falsos positivos=27.4% de las no-aristas, precision=6.4%
+ancho del IC sellado (Hanley-McNeil)=0.0023
+
+La precision es una ESTIMACION bajo un supuesto binormal. El crudo no trae la curva ROC: NO MEDIDO.

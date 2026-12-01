@@ -1,0 +1,35 @@
+Re-medicion en la portatil por el servicio host del gateway, solo lectura. Fecha del host: lun nov 30 21:08:05 -03 2026.
+Se omiten a proposito puertos, direcciones, rutas, nombre de usuario y de maquina: el repo es publico.
+
+ps -eo pid,lstart,args (filtrado por los flags de depuracion remota):
+  proceso principal de Chrome: iniciado Sat Nov 28 12:43:47 2026, con el flag de origen comodin que la respuesta 2026-11-29-008 marco FAIL 1. Sigue vivo.
+
+ss -ltnp (filtrado por los dos puertos de la 008):
+  el puerto de depuracion de Chrome escucha solo en loopback (igual que en la 008: PASS).
+  el reenvio en la direccion del bridge de docker sigue en LISTEN, proceso python3 (FAIL 2 de la 008, sin cambios).
+
+curl sin credenciales al reenvio, ruta /json/version:
+  http=200
+
+carpeta de descargas de los tres barridos:
+  find -iname '*.pdf' | wc -l  -> 36
+  du -sh                       -> 160M
+
+doi.org, con -L:
+  10.5281/zenodo.23393412 -> http=200, zenodo.org/records/23393412
+  10.5281/zenodo.19136947 -> http=200, zenodo.org/records/23393412
+
+api.github.com/repos/gatehot59-star/drosophila-fep-connectome (2026-11-30 21:17 -03):
+  "private": false,
+  "visibility": "public",
+
+DOI de la carta a eLibrary (respuesta 2026-11-29-004), resueltos por doi.org:
+  10.18500/0869-6632-2020-28-1-77-89        abre (Pugavko, Maslennikov, Nekorkin, 2020)
+  10.1063/5.0193265                         abre (Klinshov, Nekorkin, Chaos 2024)
+  10.18500/0869-6632-003085                 abre (Navrotskaya y otros; la pagina declara CC-BY 4.0 y trae el texto completo)
+  10.18500/0869-6632-2022-22-4-310-319      HTTP 404
+  10.25728/icct.2024.042                    abre (Ushakov, Mishchenko, Matrosov)
+  10.24412/2712-8849-2023-1067-499-513      abre (Agarkov, 2023)
+  10.18500/1817-3020-2022-22-4-310-319      abre (Kulminskiy, Ponomarenko, Prokhorov, Izvestiya of Saratov University Physics, 2022): es el correcto
+
+memoria libre del host: 157 MB libres, 497 MB disponibles de 7802.

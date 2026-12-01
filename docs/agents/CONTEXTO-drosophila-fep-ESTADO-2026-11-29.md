@@ -1,5 +1,7 @@
 # ESTADO al 2026-11-29 · conectoma de la mosca (LEER PRIMERO)
 
+**Actualizado el 2026-11-30** por la auditoría `docs/auditorias/2026-11-30-01-jornada-del-29-nov-mapa-ru-ua-de-y-ejes-1-y-2.md`: se agregó la sección 7 y tres puntos en la 6. El resto no se tocó.
+
 **Qué es este archivo:** un anexo de estado, **no reemplaza** a `CONTEXTO-drosophila-fep.md`. El largo sigue siendo la fuente histórica, tiene las anclas que usa el parche automático del workflow, y su última actualización es del **2026-11-03 06:24 UTC** (commit `2beeae08`), **antes** de que se abriera A1 y de G1-A. Convención del proyecto: **cero filas de VALIDADO o REFUTADO borradas**; por eso no se sobreescribió.
 
 **Fuentes:** el inventario de los cuatro contextos (a1), más lo que lectores leyeron enteros de `docs/agents/respuestas/`: 2026-10-11 a 10-14 (unos 125 archivos) y 2026-11-01 a 11-07 (32). **El autor de este anexo no re-abrió cada fuente.** Sin leer: las 78 respuestas que viven sólo en ramas.
@@ -65,7 +67,21 @@ PRs #28 (auditoría de Tao), #26 (Tabla 7), #25 (latencia DBC3, draft), #12 (H4)
 3. Autorizar F0-1 a F0-6 del banco (sello `titan/fase0-banco-2026-11-29`).
 4. Pegar la sección 15 corregida del Doc maestro.
 5. Revocar el token de Zenodo; resolver el PR #26 y el #28.
+6. **Cerrar el acceso remoto a Chrome** (respuesta 11-29-008): al 30-nov 21:08 ART sigue abierto, y decidir si la 007 y la 008 siguen en un repo público.
+7. Decidir si se sella un intento 2 del eje 2 (borrador en la auditoría 2026-11-30-01, sección 2.3).
+8. Antes de aplicar el instrumento del eje 1 a los 17 relevos: medir precisión y cobertura, no sólo AUC.
+
+## 7. Banco, ejes 1 y 2 (29 y 30-nov; agregado por la auditoría 2026-11-30-01)
+
+| Qué | Estado | Números y dónde |
+|---|---|---|
+| Eje 1, método de fase tipo Rosenblum sobre los relevos de A1 | **NO_APLICA** | 16 de 386 relevos con CV ≤ 0,5 (4,1 %); el umbral 0,5 es convención propia. Respuesta 11-29-022, rama `titan/eje1-aplicabilidad-2026-11-29` |
+| Eje 1, instrumento alternativo (correlograma cruzado), intento 1 | SIN_DECIDIR | AUC 0,6005 (11-29-023) |
+| Eje 1, instrumento alternativo, intento 2 | VÁLIDO **por la letra del sello**, con tres reservas | AUC 0,6648; régimen A 0,6719 (85,3 % de los positivos), régimen B 0,6246; la cláusula del IC no podía fallar; precisión estimada cerca de 6 % al 50 % de cobertura, no medida. No dice nada todavía del 7/7 ni de los 17 relevos (11-29-024 y auditoría 11-30-01, sección 3) |
+| Eje 2, tareas temporales sobre el reservorio recurrente, intento 1 | **SIN VEREDICTO** | control de resolubilidad 2 de 4 (Rec10 0,626 y Xor28 0,879 del trivial). El banco no tiene control positivo de cableado; el brazo A no es techo (los reservorios le ganan 4 a 5 veces en Xor14). Respuesta 11-30-001, rama `titan/eje2-temporal-2026-11-29`, run `46320313761` |
+| Deriva externa de BANC | REGISTRADA | `banc_888_meta.feather` cambió en origen el 11-nov: sha256 `60a7c225…` contra el pinneado `86ccf5df…` (11-29-022) |
+| Fase 0 del banco (F0-1 a F0-6) | sellada, **nada corrido** | `tools/fase0/SELLO-FASE0-BANCO.md`, blob `4cc0dd34` |
 
 ## NO MEDIDO
 
-Que cada cifra coincida con su fuente; las 78 respuestas de ramas; si el parche automático del contexto largo se va a reanudar.
+Que cada cifra coincida con su fuente; las 78 respuestas de ramas; si el parche automático del contexto largo se va a reanudar. De la sección 7: ver la sección 8 de la auditoría 2026-11-30-01.

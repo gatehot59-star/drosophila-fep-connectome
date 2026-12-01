@@ -1,0 +1,73 @@
+== 1. medias recalculadas contra las del run.log
+('Rec4', 'A') runner 0.00124 mio 0.00124 OK
+('Rec4', 'RW') runner 0.00081 mio 0.00081 OK
+('Rec10', 'RS') runner 0.20226 mio 0.20226 OK
+('Xor14', 'LW') runner 0.04693 mio 0.04693 OK
+('Xor28', 'RW') runner 0.824 mio 0.824 OK
+('Xor14', 'A') runner 0.10148 mio 0.10148 OK
+('Rec4', 'F') runner 0.14378 mio 0.14378 OK
+== 2. Welch recalculado, y analisis pareado por semilla (EXPLORATORIO, no sellado)
+T1  Rec4   RW/RB ratio=0.937 welch=0.5672 pareado_t=0.2842 wilcoxon=0.3884 RW<RB en 12/20 r_semilla=+0.73 MDE_welch=31% MDE_pareado=17%
+T1  Rec10  RW/RB ratio=0.988 welch=0.6963 [runner 0.6963 OK] pareado_t=0.5765 wilcoxon=0.9854 RW<RB en 10/20 r_semilla=+0.55 MDE_welch=9% MDE_pareado=6%
+T1  Xor14  RW/RB ratio=0.924 welch=0.8232 pareado_t=0.7745 wilcoxon=0.6477 RW<RB en 12/20 r_semilla=+0.41 MDE_welch=97% MDE_pareado=77%
+T1  Xor28  RW/RB ratio=0.940 welch=0.1383 [runner 0.1383 OK] pareado_t=0.0204 wilcoxon=0.0121 RW<RB en 16/20 r_semilla=+0.70 MDE_welch=11% MDE_pareado=7%
+T2a Rec4   RW/RS ratio=0.880 welch=0.3259 [runner 0.3259 OK] pareado_t=0.2704 wilcoxon=0.6477 RW<RS en 11/20 r_semilla=+0.24 MDE_welch=35% MDE_pareado=31%
+T2a Rec10  RW/RS ratio=1.006 welch=0.8202 pareado_t=0.7687 wilcoxon=0.9563 RW<RS en 10/20 r_semilla=+0.41 MDE_welch=8% MDE_pareado=6%
+T2a Xor14  RW/RS ratio=0.837 welch=0.7097 pareado_t=0.3754 wilcoxon=0.4980 RW<RS en 11/20 r_semilla=+0.90 MDE_welch=125% MDE_pareado=53%
+T2a Xor28  RW/RS ratio=0.958 welch=0.3189 pareado_t=0.0681 wilcoxon=0.0400 RW<RS en 14/20 r_semilla=+0.78 MDE_welch=12% MDE_pareado=6%
+T2b Rec4   LW/LS ratio=0.922 welch=0.6642 pareado_t=0.5454 wilcoxon=0.6215 LW<LS en 11/20 r_semilla=+0.50 MDE_welch=51% MDE_pareado=37%
+T2b Rec10  LW/LS ratio=0.988 welch=0.6210 pareado_t=0.4564 wilcoxon=0.6215 LW<LS en 10/20 r_semilla=+0.57 MDE_welch=7% MDE_pareado=5%
+T2b Xor14  LW/LS ratio=1.063 welch=0.9305 [runner 0.9305 OK] pareado_t=0.8197 wilcoxon=0.4749 LW<LS en 12/20 r_semilla=+0.89 MDE_welch=208% MDE_pareado=81%
+T2b Xor28  LW/LS ratio=1.005 welch=0.8704 pareado_t=0.7672 wilcoxon=0.5706 LW<LS en 7/20 r_semilla=+0.70 MDE_welch=10% MDE_pareado=5%
+T3  Rec4   LW/RW ratio=1.248 welch=0.1820 [runner 0.1820 OK] pareado_t=0.1653 wilcoxon=0.1893 LW<RW en 6/20 r_semilla=+0.13 MDE_welch=52% MDE_pareado=51%
+T3  Rec10  LW/RW ratio=0.986 welch=0.5854 pareado_t=0.1741 wilcoxon=0.4091 LW<RW en 10/20 r_semilla=+0.85 MDE_welch=7% MDE_pareado=3%
+T3  Xor14  LW/RW ratio=2.109 welch=0.3550 [runner 0.3550 OK] pareado_t=0.2300 wilcoxon=0.7285 LW<RW en 12/20 r_semilla=+0.88 MDE_welch=337% MDE_pareado=264%
+T3  Xor28  LW/RW ratio=1.060 welch=0.1703 pareado_t=0.0141 wilcoxon=0.0136 LW<RW en 5/20 r_semilla=+0.78 MDE_welch=12% MDE_pareado=7%
+T4  Rec4   A/F ratio=0.009 welch=0.0000 pareado_t=0.0000 wilcoxon=0.0000 A<F en 20/20 r_semilla=-0.11 MDE_welch=17% MDE_pareado=17%
+T4  Rec10  A/F ratio=0.755 welch=0.0000 pareado_t=0.0000 wilcoxon=0.0000 A<F en 20/20 r_semilla=+0.38 MDE_welch=5% MDE_pareado=4%
+T4  Xor14  A/F ratio=0.106 welch=0.0000 pareado_t=0.0000 wilcoxon=0.0000 A<F en 20/20 r_semilla=+0.09 MDE_welch=9% MDE_pareado=9%
+T4  Xor28  A/F ratio=0.882 welch=0.0001 pareado_t=0.0001 wilcoxon=0.0000 A<F en 20/20 r_semilla=+0.00 MDE_welch=7% MDE_pareado=7%
+I1  Rec4   LS/RS ratio=1.191 welch=0.3047 pareado_t=0.1787 wilcoxon=0.2024 LS<RS en 8/20 r_semilla=+0.49 MDE_welch=53% MDE_pareado=40%
+I1  Rec10  LS/RS ratio=1.005 welch=0.8629 pareado_t=0.5840 wilcoxon=0.4749 LS<RS en 9/20 r_semilla=+0.90 MDE_welch=7% MDE_pareado=2%
+I1  Xor14  LS/RS ratio=1.659 welch=0.4253 pareado_t=0.1985 wilcoxon=0.1140 LS<RS en 7/20 r_semilla=+0.79 MDE_welch=234% MDE_pareado=146%
+I1  Xor28  LS/RS ratio=1.010 welch=0.7559 pareado_t=0.6125 wilcoxon=0.8124 LS<RS en 11/20 r_semilla=+0.63 MDE_welch=10% MDE_pareado=6%
+== 3. resolubilidad: A contra trivial, y mejor brazo contra trivial
+Rec4 A/trivial=0.004 -> resuelta | mejor brazo RW 0.002 | semillas de A bajo 0.5xtrivial: 20/20
+Rec10 A/trivial=0.626 -> NO | mejor brazo LW 0.602 | semillas de A bajo 0.5xtrivial: 0/20
+Xor14 A/trivial=0.101 -> resuelta | mejor brazo RW 0.022 | semillas de A bajo 0.5xtrivial: 19/20
+Xor28 A/trivial=0.879 -> NO | mejor brazo RW 0.824 | semillas de A bajo 0.5xtrivial: 0/20
+== 4. es A un techo? A contra cada brazo de reservorio (Welch, y cuantas semillas gana el reservorio)
+Rec4 RB vs A ratio=0.697 welch=0.0820 pareado=0.0480 reservorio<A en 12/20
+Rec4 RW vs A ratio=0.653 welch=0.0468 pareado=0.0432 reservorio<A en 12/20
+Rec4 RS vs A ratio=0.742 welch=0.1479 pareado=0.1861 reservorio<A en 14/20
+Rec10 RB vs A ratio=0.988 welch=0.6970 pareado=0.6563 reservorio<A en 14/20
+Rec10 RW vs A ratio=0.975 welch=0.3414 pareado=0.1478 reservorio<A en 13/20
+Rec10 RS vs A ratio=0.970 welch=0.2439 pareado=0.1117 reservorio<A en 15/20
+Xor14 RB vs A ratio=0.237 welch=0.0168 pareado=0.0115 reservorio<A en 14/20
+Xor14 RW vs A ratio=0.219 welch=0.0152 pareado=0.0053 reservorio<A en 18/20
+Xor14 RS vs A ratio=0.262 welch=0.0233 pareado=0.0047 reservorio<A en 15/20
+Xor28 RB vs A ratio=0.997 welch=0.9343 pareado=0.8629 reservorio<A en 14/20
+Xor28 RW vs A ratio=0.937 welch=0.1451 pareado=0.0052 reservorio<A en 18/20
+Xor28 RS vs A ratio=0.978 welch=0.5314 pareado=0.1593 reservorio<A en 14/20
+== 5. cuanto de la varianza entre los 6 brazos de reservorio es de la semilla y cuanto del brazo (ANOVA de dos vias sin replica)
+Rec4 brazo=6.0% semilla=19.9% residuo=74.1%
+Rec10 brazo=0.8% semilla=60.3% residuo=38.8%
+Xor14 brazo=2.1% semilla=58.9% residuo=39.0%
+Xor28 brazo=4.2% semilla=72.6% residuo=23.3%
+== 6. Rec10: mesetas
+  0.175-0.180 #
+  0.180-0.185 ###
+  0.185-0.190 ###############################################
+  0.190-0.195 #########
+  0.195-0.200 #
+  0.200-0.205 #
+  0.205-0.210 #######
+  0.210-0.215 ######################
+  0.215-0.220 ###############
+  0.220-0.225 ####
+  0.225-0.230 ##
+  0.230-0.235 ##
+  0.235-0.240 #
+  0.240-0.245 ###
+  0.265-0.270 #
+  0.280-0.285 #
