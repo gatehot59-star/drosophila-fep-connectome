@@ -1,0 +1,1 @@
+run=46630175891 dir=results/detector_f0_2026-12-01/intento_1 fuente=fbfc33e9f6fe71c3de2893b57eb4dd65717c092f job=failure entorno=success datos=failure cc=skipped prueba=skipped medicion=skipped verificar=skipped
