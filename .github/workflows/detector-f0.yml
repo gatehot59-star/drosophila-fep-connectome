@@ -1,0 +1,115 @@
+name: detector-f0
+
+# 2026-12-01. SELLO-DETECTOR-F0.md (sellado en main antes de correr): fase 0 del detector de fallas
+# que aprende en el chip (H1). 30 registros publicos de CWRU (48 kHz, lado motor, cargas 1 a 3 HP, 10 clases),
+# motor DBC3 en C con pesos congelados y solo la lectura entrenada, contra metodos sin motor del mismo presupuesto.
+# Cada intento escribe solo en results/detector_f0_2026-12-01/intento_<N>. Los datos se bajan de CWRU y se
+# verifican por md5; no se commitean. El resultado crudo lo commitea el propio runner, porque el texto de un log
+# de Actions no se puede leer desde afuera.
+on:
+  push:
+    branches:
+      - 'titan/detector-f0-2026-12-01'
+    paths:
+      - 'tools/detector_f0/CORRER'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: detector-f0
+  cancel-in-progress: false
+
+jobs:
+  medir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    permissions:
+      contents: write
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      T: tools/detector_f0
+    steps:
+      - name: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: intento y negativa a repetir
+        shell: bash
+        run: |
+          set -euo pipefail
+          N=$(sed -n 's/^intento=\([0-9][0-9]*\)$/\1/p' "$T/CORRER" | head -1)
+          if [ -z "$N" ]; then echo 'REFUSE: CORRER no dice intento=N'; exit 4; fi
+          D="results/detector_f0_2026-12-01/intento_$N"
+          if [ -e "$D" ]; then echo "REFUSE: $D ya existe"; exit 4; fi
+          mkdir -p "$D"
+          echo "D=$D" >> "$GITHUB_ENV"
+          # el sello vive en main desde el commit 72b92fa (antes de correr); la cabecera publica es el blob 47812b44
+          git show 72b92fa4651c92187652ddb9f20b13db64688c26:docs/agents/respuestas/evidencia/2026-12-01-01/SELLO-DETECTOR-F0.md > "$T/SELLO-DETECTOR-F0.md"
+          git cat-file -p 47812b447edfe847860aaac13f4eb1049756182e > "$T/dbc3_motor_reconstructed.h"
+          ( cd "$T" && md5sum banco.py verificar.py arnes.c dbc3_motor_reconstructed.h MD5-CWRU.txt SELLO-DETECTOR-F0.md ) | tee "$D/md5_instrumentos.txt"
+          printf '%s\n' 'e0ff6e51475b5f0271487f33a898ca4a  banco.py' '24ac30978bca4a0d3e830fe5f61c6dc6  verificar.py' '127688a64bc6df5f5d6640c79b101374  arnes.c' '6199c45246ad48e2ff4261654f705069  dbc3_motor_reconstructed.h' > /tmp/sellados.md5
+          if ! ( cd "$T" && md5sum -c /tmp/sellados.md5 ) 2>&1 | tee "$D/md5_contra_sello.log"; then echo 'REFUSE: un instrumento no es el sellado' | tee -a "$D/md5_contra_sello.log"; exit 4; fi
+      - name: entorno (las versiones con que la autoprueba dio 45/45)
+        id: entorno
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/python -m pip install --quiet numpy==2.4.6 scipy==1.18.0 scikit-learn==1.9.0
+          {
+            echo "uname: $(uname -a)"
+            echo "nproc: $(nproc)"
+            /tmp/venv/bin/python -c 'import sys,numpy,scipy,sklearn;print("python",sys.version.split()[0],"numpy",numpy.__version__,"scipy",scipy.__version__,"sklearn",sklearn.__version__)'
+            gcc --version | head -1
+          } | tee "$D/entorno.txt"
+      - name: bajar los 30 registros de CWRU y verificar md5 (C1)
+        id: datos
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/datos
+          for f in $(awk '{print $2}' "$T/MD5-CWRU.txt"); do
+            curl -fsSL --retry 5 --retry-delay 10 -o "/tmp/datos/$f" "https://engineering.case.edu/sites/default/files/$f"
+          done
+          ( cd /tmp/datos && md5sum -c "$GITHUB_WORKSPACE/$T/MD5-CWRU.txt" ) 2>&1 | tee "$D/md5_datos.log"
+      - name: compilar el arnes sobre la cabecera publica
+        id: cc
+        shell: bash
+        run: |
+          set -euo pipefail
+          gcc -std=c99 -O2 -Wall -Wextra -Werror -ffp-contract=off -o /tmp/arnes "$T/arnes.c" -lm 2>&1 | tee "$D/compilar.log"
+          echo "exit=${PIPESTATUS[0]}" >> "$D/compilar.log"
+      - name: autoprueba (sinteticos y mutantes)
+        id: prueba
+        shell: bash
+        run: |
+          set -euo pipefail
+          /tmp/venv/bin/python -W ignore "$T/banco.py" --prueba --motor /tmp/arnes 2>&1 | tee "$D/autoprueba.log"
+      - name: medicion
+        id: medicion
+        shell: bash
+        run: |
+          set -euo pipefail
+          t0=$(date +%s)
+          /tmp/venv/bin/python -W ignore "$T/banco.py" --datos /tmp/datos --motor /tmp/arnes --md5 "$T/MD5-CWRU.txt" --cabecera "$T/dbc3_motor_reconstructed.h" --out "$D/resultados.json" 2>&1 | tee "$D/banco.log"
+          echo "segundos_de_pared=$(( $(date +%s) - t0 ))" | tee -a "$D/banco.log"
+      - name: verificador independiente
+        id: verificar
+        shell: bash
+        run: |
+          set -euo pipefail
+          /tmp/venv/bin/python "$T/verificar.py" "$D/resultados.json" 2>&1 | tee "$D/verificar.log"
+      - name: commitear el resultado crudo
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${D:-}" || exit 0
+          printf 'run=%s dir=%s fuente=%s job=%s entorno=%s datos=%s cc=%s prueba=%s medicion=%s verificar=%s\n' "$GITHUB_RUN_ID" "$D" "$GITHUB_SHA" "${{ job.status }}" "${{ steps.entorno.outcome }}" "${{ steps.datos.outcome }}" "${{ steps.cc.outcome }}" "${{ steps.prueba.outcome }}" "${{ steps.medicion.outcome }}" "${{ steps.verificar.outcome }}" > "$D/RESULTADO.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$D"
+          git commit -q -m "medicion(detector-f0): resultado crudo del run $GITHUB_RUN_ID, escrito por el runner" || true
+          git pull -q --rebase origin "$GITHUB_REF_NAME"
+          git push -q origin HEAD:"$GITHUB_REF_NAME"
