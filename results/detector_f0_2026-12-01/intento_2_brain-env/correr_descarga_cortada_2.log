@@ -1,0 +1,22 @@
+inicio 2026-12-01T12:23:13Z
+e0ff6e51475b5f0271487f33a898ca4a  banco.py
+24ac30978bca4a0d3e830fe5f61c6dc6  verificar.py
+127688a64bc6df5f5d6640c79b101374  arnes.c
+6199c45246ad48e2ff4261654f705069  dbc3_motor_reconstructed.h
+60844d9a69df7db2c52be3f3bf7697c5  MD5-CWRU.txt
+c5fd1fd2c53b1e05a7ec238d99533c4b  SELLO-DETECTOR-F0.md
+banco.py: OK
+verificar.py: OK
+arnes.c: OK
+dbc3_motor_reconstructed.h: OK
+MD5-CWRU.txt: OK
+SELLO-DETECTOR-F0.md: OK
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+Linux 6c09d8604b07 4.19.0-27-amd64 #1 SMP Debian 4.19.316-1 (2024-06-25) x86_64 GNU/Linux
+nproc 2
+python 3.12.14 numpy 2.4.6 scipy 1.18.0 sklearn 1.9.0
+gcc (Debian 14.2.0-19) 14.2.0
+curl: (18) end of response with 4230031 bytes missing
+FALLO_DATO 241.mat

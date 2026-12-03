@@ -1,0 +1,47 @@
+PASS agregador SUPERA [0.09038597100786694, 0.11062003726823222]
+PASS agregador NO_IGUALA [-0.11501728983721071, -0.10283025433307924]
+PASS agregador IGUALA [-0.004774331119943298, 0.002939416734558997]
+PASS agregador IGUALA_EN_TECHO [-0.0017341136545087066, 0.0003049664142296127]
+PASS agregador SIN_DECIDIR [-0.03762524656777999, 0.07717749483571035]
+PASS agregador marca lo no resoluble 
+PASS agregador elige el mejor de cada lado 
+PASS global: decide la primera que no esta en techo 
+PASS global: todo en techo manda K0 
+PASS global: saltea lo no resoluble 
+PASS auc 1, 0 y 0,5 
+PASS sonda: C igual a numpy {"c_vs_numpy_logits": 7.152557373046875e-07, "c_vs_numpy_estado": 5.960464477539063e-08, "cabeza_recuperada_vs_logits": 5.468310591005832e-07, "cabeza_recuperada_vs_numpy": 2.682209014892578e-07, "pasos": 279}
+PASS sonda: entrada de la cabeza recuperada 
+PASS mutante pesos cruzados: la sonda da rojo 0.3259
+PASS mutante seleccion corrida: la sonda da rojo 1.6145
+PASS facil A: la regla y el lineal resuelven entre cargas R=1.000 L=1.000
+PASS facil A: el motor resuelve M=1.000
+PASS facil B: la regla detecta R=1.000
+PASS facil B: el motor detecta M_pred=1.000 M_estado=0.991
+PASS facil: control C2_A_misma_carga en verde {"valor": 1.0, "umbral": 0.95, "verde": true}
+PASS facil: control C2_B_misma_carga en verde {"valor": 1.0, "umbral": 0.99, "verde": true}
+PASS facil: control C3_A_etiquetas_barajadas en verde {"valor": 0.0878136200716846, "umbral": 0.2, "verde": true}
+PASS facil: control C3_B_normal_vs_normal en verde {"valor": [0.48212035286704474, 0.48814587271581605], "banda": [0.25, 0.75], "verde": true}
+PASS facil: control C5_detector_dentro_del_motor en verde {"dif_relativa_max": 3.3687517681536933e-07, "desacuerdo_max": 0.0, "umbral": 0.001, "verde": true}
+PASS facil: control C6_brazos_distintos en verde {"dif_min": 0.0036018301408642893, "verde": true}
+PASS facil: hay analisis de ancho de banda 
+PASS facil: en techo, el veredicto no puede ser SUPERA IGUALA_EN_TECHO
+PASS facil A: la red minima resuelve N=1.000
+PASS nulo A: nadie inventa senal min=0.092 max=0.110
+PASS nulo B: nadie inventa senal min=0.489 max=0.514
+PASS nulo: el control de resolubilidad da rojo 
+PASS nulo: el veredicto global queda anulado 
+PASS nulo: no resoluble 
+PASS ruidoso A: una sola ventana no alcanza max(R,L)=0.242
+PASS ruidoso A: promediar ayuda a la regla R=0.242 R_ema=0.617
+PASS ruidoso A: la memoria del motor ayuda M=0.318 M_sinmem=0.200 M_baraj=0.323
+PASS ruidoso B: la memoria del motor ayuda M_estado=0.610 sin memoria=0.514
+PASS ruidoso B: promediar ayuda a la regla R=0.537 R_ema=0.752
+PASS el ruido de K2 cambia los rasgos 
+PASS forma de los rasgos 
+PASS mutante sin barajar: C3 da rojo 1.000
+PASS mutante lectura cruzada: C5 da rojo {"dif_relativa_max": 1.1824631617589172, "desacuerdo_max": 0.2, "umbral": 0.001, "verde": false}
+PASS sin scikit-learn el modo A queda sin veredicto 
+PASS md5: lista correcta en verde 
+PASS mutante archivo alterado: md5 da rojo 
+PRUEBA: 45/45 PASS
+autoprueba_exit=0 seg=425

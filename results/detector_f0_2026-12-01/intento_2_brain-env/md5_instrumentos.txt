@@ -1,0 +1,6 @@
+e0ff6e51475b5f0271487f33a898ca4a  banco.py
+24ac30978bca4a0d3e830fe5f61c6dc6  verificar.py
+127688a64bc6df5f5d6640c79b101374  arnes.c
+6199c45246ad48e2ff4261654f705069  dbc3_motor_reconstructed.h
+60844d9a69df7db2c52be3f3bf7697c5  MD5-CWRU.txt
+c5fd1fd2c53b1e05a7ec238d99533c4b  SELLO-DETECTOR-F0.md

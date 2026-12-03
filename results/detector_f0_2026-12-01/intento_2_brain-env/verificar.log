@@ -1,0 +1,242 @@
+PASS constante sellada BOOT json=10000 sello=10000
+PASS constante sellada BOOT_SEMILLA json=20261130 sello=20261130
+PASS constante sellada B_TAU json=-2.0 sello=-2.0
+PASS constante sellada C2_A json=0.95 sello=0.95
+PASS constante sellada C2_B json=0.99 sello=0.99
+PASS constante sellada C3B_HI json=0.75 sello=0.75
+PASS constante sellada C3B_LO json=0.25 sello=0.25
+PASS constante sellada C3_A json=0.2 sello=0.2
+PASS constante sellada LN_GAMMA json=0.06 sello=0.06
+PASS constante sellada MARGEN json=0.02 sello=0.02
+PASS constante sellada MD5_CABECERA json='6199c45246ad48e2ff4261654f705069' sello='6199c45246ad48e2ff4261654f705069'
+PASS constante sellada MLP_OCULTAS json=146 sello=146
+PASS constante sellada NB json=36 sello=36
+PASS constante sellada NV json=93 sello=93
+PASS constante sellada PISO_A json=0.9 sello=0.9
+PASS constante sellada PISO_B_AUC json=0.95 sello=0.95
+PASS constante sellada PISO_B_TPR json=0.9 sello=0.9
+PASS constante sellada RESOL_A json=0.7 sello=0.7
+PASS constante sellada RESOL_B json=0.8 sello=0.8
+PASS constante sellada SEMILLAS json=10 sello=10
+PASS constante sellada TECHO_A json=0.98 sello=0.98
+PASS constante sellada TECHO_B json=0.995 sello=0.995
+PASS constante sellada TOL_C json=0.001 sello=0.001
+PASS pares 
+PASS condiciones ['K0', 'K1', 'K2', 'K3']
+PASS K0 A R: 6 pares en rango 
+PASS K0 A R: la media por par sale de las semillas 
+PASS K0 A R_ema: 6 pares en rango 
+PASS K0 A R_ema: la media por par sale de las semillas 
+PASS K0 A L: 6 pares en rango 
+PASS K0 A L: la media por par sale de las semillas 
+PASS K0 A L_ema: 6 pares en rango 
+PASS K0 A L_ema: la media por par sale de las semillas 
+PASS K0 A N: 6 pares en rango 
+PASS K0 A N: la media por par sale de las semillas 
+PASS K0 A N: 10 semillas 
+PASS K0 A N_ema: 6 pares en rango 
+PASS K0 A N_ema: la media por par sale de las semillas 
+PASS K0 A N_ema: 10 semillas 
+PASS K0 A M: 6 pares en rango 
+PASS K0 A M: la media por par sale de las semillas 
+PASS K0 A M: 10 semillas 
+PASS K0 A M_sinmem: 6 pares en rango 
+PASS K0 A M_sinmem: la media por par sale de las semillas 
+PASS K0 A M_sinmem: 10 semillas 
+PASS K0 A M_baraj: 6 pares en rango 
+PASS K0 A M_baraj: la media por par sale de las semillas 
+PASS K0 A M_baraj: 10 semillas 
+PASS K0 A: estan todos los brazos []
+PASS K0 A: veredicto NO_IGUALA banco=NO_IGUALA
+PASS K0 A: delta e intervalo delta=-0.063441 ic=[-0.098136, -0.035914]
+PASS K0 A: techo y resolubilidad 
+PASS K0 A: mejores brazos L=0.9421 M=0.8787
+PASS K0 B R: 6 pares en rango 
+PASS K0 B R: la media por par sale de las semillas 
+PASS K0 B R_ema: 6 pares en rango 
+PASS K0 B R_ema: la media por par sale de las semillas 
+PASS K0 B L_pred: 6 pares en rango 
+PASS K0 B L_pred: la media por par sale de las semillas 
+PASS K0 B M_estado: 6 pares en rango 
+PASS K0 B M_estado: la media por par sale de las semillas 
+PASS K0 B M_estado: 10 semillas 
+PASS K0 B M_pred: 6 pares en rango 
+PASS K0 B M_pred: la media por par sale de las semillas 
+PASS K0 B M_pred: 10 semillas 
+PASS K0 B M_estado_sinmem: 6 pares en rango 
+PASS K0 B M_estado_sinmem: la media por par sale de las semillas 
+PASS K0 B M_estado_sinmem: 10 semillas 
+PASS K0 B M_pred_sinmem: 6 pares en rango 
+PASS K0 B M_pred_sinmem: la media por par sale de las semillas 
+PASS K0 B M_pred_sinmem: 10 semillas 
+PASS K0 B: estan todos los brazos []
+PASS K0 B: veredicto IGUALA_EN_TECHO banco=IGUALA_EN_TECHO
+PASS K0 B: delta e intervalo delta=+0.000000 ic=[+0.000000, +0.000000]
+PASS K0 B: techo y resolubilidad 
+PASS K0 B: mejores brazos L_pred=1.0000 M_pred=1.0000
+PASS K1 A R: 6 pares en rango 
+PASS K1 A R: la media por par sale de las semillas 
+PASS K1 A R_ema: 6 pares en rango 
+PASS K1 A R_ema: la media por par sale de las semillas 
+PASS K1 A L: 6 pares en rango 
+PASS K1 A L: la media por par sale de las semillas 
+PASS K1 A L_ema: 6 pares en rango 
+PASS K1 A L_ema: la media por par sale de las semillas 
+PASS K1 A N: 6 pares en rango 
+PASS K1 A N: la media por par sale de las semillas 
+PASS K1 A N: 10 semillas 
+PASS K1 A N_ema: 6 pares en rango 
+PASS K1 A N_ema: la media por par sale de las semillas 
+PASS K1 A N_ema: 10 semillas 
+PASS K1 A M: 6 pares en rango 
+PASS K1 A M: la media por par sale de las semillas 
+PASS K1 A M: 10 semillas 
+PASS K1 A M_sinmem: 6 pares en rango 
+PASS K1 A M_sinmem: la media por par sale de las semillas 
+PASS K1 A M_sinmem: 10 semillas 
+PASS K1 A M_baraj: 6 pares en rango 
+PASS K1 A M_baraj: la media por par sale de las semillas 
+PASS K1 A M_baraj: 10 semillas 
+PASS K1 A: estan todos los brazos []
+PASS K1 A: veredicto SIN_DECIDIR banco=SIN_DECIDIR
+PASS K1 A: delta e intervalo delta=-0.028889 ic=[-0.072581, -0.017706]
+PASS K1 A: techo y resolubilidad 
+PASS K1 A: mejores brazos R_ema=0.8792 M=0.8503
+PASS K1 B R: 6 pares en rango 
+PASS K1 B R: la media por par sale de las semillas 
+PASS K1 B R_ema: 6 pares en rango 
+PASS K1 B R_ema: la media por par sale de las semillas 
+PASS K1 B L_pred: 6 pares en rango 
+PASS K1 B L_pred: la media por par sale de las semillas 
+PASS K1 B M_estado: 6 pares en rango 
+PASS K1 B M_estado: la media por par sale de las semillas 
+PASS K1 B M_estado: 10 semillas 
+PASS K1 B M_pred: 6 pares en rango 
+PASS K1 B M_pred: la media por par sale de las semillas 
+PASS K1 B M_pred: 10 semillas 
+PASS K1 B M_estado_sinmem: 6 pares en rango 
+PASS K1 B M_estado_sinmem: la media por par sale de las semillas 
+PASS K1 B M_estado_sinmem: 10 semillas 
+PASS K1 B M_pred_sinmem: 6 pares en rango 
+PASS K1 B M_pred_sinmem: la media por par sale de las semillas 
+PASS K1 B M_pred_sinmem: 10 semillas 
+PASS K1 B: estan todos los brazos []
+PASS K1 B: veredicto IGUALA_EN_TECHO banco=IGUALA_EN_TECHO
+PASS K1 B: delta e intervalo delta=+0.000000 ic=[+0.000000, +0.000000]
+PASS K1 B: techo y resolubilidad 
+PASS K1 B: mejores brazos L_pred=1.0000 M_pred=1.0000
+PASS K2 A R: 6 pares en rango 
+PASS K2 A R: la media por par sale de las semillas 
+PASS K2 A R_ema: 6 pares en rango 
+PASS K2 A R_ema: la media por par sale de las semillas 
+PASS K2 A L: 6 pares en rango 
+PASS K2 A L: la media por par sale de las semillas 
+PASS K2 A L_ema: 6 pares en rango 
+PASS K2 A L_ema: la media por par sale de las semillas 
+PASS K2 A N: 6 pares en rango 
+PASS K2 A N: la media por par sale de las semillas 
+PASS K2 A N: 10 semillas 
+PASS K2 A N_ema: 6 pares en rango 
+PASS K2 A N_ema: la media por par sale de las semillas 
+PASS K2 A N_ema: 10 semillas 
+PASS K2 A M: 6 pares en rango 
+PASS K2 A M: la media por par sale de las semillas 
+PASS K2 A M: 10 semillas 
+PASS K2 A M_sinmem: 6 pares en rango 
+PASS K2 A M_sinmem: la media por par sale de las semillas 
+PASS K2 A M_sinmem: 10 semillas 
+PASS K2 A M_baraj: 6 pares en rango 
+PASS K2 A M_baraj: la media por par sale de las semillas 
+PASS K2 A M_baraj: 10 semillas 
+PASS K2 A: estan todos los brazos []
+PASS K2 A: veredicto NO_IGUALA banco=NO_IGUALA
+PASS K2 A: delta e intervalo delta=-0.136631 ic=[-0.180538, -0.100520]
+PASS K2 A: techo y resolubilidad 
+PASS K2 A: mejores brazos R_ema=0.8654 M=0.7288
+PASS K2 B R: 6 pares en rango 
+PASS K2 B R: la media por par sale de las semillas 
+PASS K2 B R_ema: 6 pares en rango 
+PASS K2 B R_ema: la media por par sale de las semillas 
+PASS K2 B L_pred: 6 pares en rango 
+PASS K2 B L_pred: la media por par sale de las semillas 
+PASS K2 B M_estado: 6 pares en rango 
+PASS K2 B M_estado: la media por par sale de las semillas 
+PASS K2 B M_estado: 10 semillas 
+PASS K2 B M_pred: 6 pares en rango 
+PASS K2 B M_pred: la media por par sale de las semillas 
+PASS K2 B M_pred: 10 semillas 
+PASS K2 B M_estado_sinmem: 6 pares en rango 
+PASS K2 B M_estado_sinmem: la media por par sale de las semillas 
+PASS K2 B M_estado_sinmem: 10 semillas 
+PASS K2 B M_pred_sinmem: 6 pares en rango 
+PASS K2 B M_pred_sinmem: la media por par sale de las semillas 
+PASS K2 B M_pred_sinmem: 10 semillas 
+PASS K2 B: estan todos los brazos []
+PASS K2 B: veredicto IGUALA_EN_TECHO banco=IGUALA_EN_TECHO
+PASS K2 B: delta e intervalo delta=-0.005041 ic=[-0.006523, -0.003746]
+PASS K2 B: techo y resolubilidad 
+PASS K2 B: mejores brazos R_ema=1.0000 M_pred=0.9950
+PASS K3 A R: 6 pares en rango 
+PASS K3 A R: la media por par sale de las semillas 
+PASS K3 A R_ema: 6 pares en rango 
+PASS K3 A R_ema: la media por par sale de las semillas 
+PASS K3 A L: 6 pares en rango 
+PASS K3 A L: la media por par sale de las semillas 
+PASS K3 A L_ema: 6 pares en rango 
+PASS K3 A L_ema: la media por par sale de las semillas 
+PASS K3 A N: 6 pares en rango 
+PASS K3 A N: la media por par sale de las semillas 
+PASS K3 A N: 10 semillas 
+PASS K3 A N_ema: 6 pares en rango 
+PASS K3 A N_ema: la media por par sale de las semillas 
+PASS K3 A N_ema: 10 semillas 
+PASS K3 A M: 6 pares en rango 
+PASS K3 A M: la media por par sale de las semillas 
+PASS K3 A M: 10 semillas 
+PASS K3 A M_sinmem: 6 pares en rango 
+PASS K3 A M_sinmem: la media por par sale de las semillas 
+PASS K3 A M_sinmem: 10 semillas 
+PASS K3 A M_baraj: 6 pares en rango 
+PASS K3 A M_baraj: la media por par sale de las semillas 
+PASS K3 A M_baraj: 10 semillas 
+PASS K3 A: estan todos los brazos []
+PASS K3 A: veredicto NO_IGUALA banco=NO_IGUALA
+PASS K3 A: delta e intervalo delta=-0.149229 ic=[-0.198315, -0.109032]
+PASS K3 A: techo y resolubilidad 
+PASS K3 A: mejores brazos R_ema=0.6147 M=0.4655
+PASS K3 B R: 6 pares en rango 
+PASS K3 B R: la media por par sale de las semillas 
+PASS K3 B R_ema: 6 pares en rango 
+PASS K3 B R_ema: la media por par sale de las semillas 
+PASS K3 B L_pred: 6 pares en rango 
+PASS K3 B L_pred: la media por par sale de las semillas 
+PASS K3 B M_estado: 6 pares en rango 
+PASS K3 B M_estado: la media por par sale de las semillas 
+PASS K3 B M_estado: 10 semillas 
+PASS K3 B M_pred: 6 pares en rango 
+PASS K3 B M_pred: la media por par sale de las semillas 
+PASS K3 B M_pred: 10 semillas 
+PASS K3 B M_estado_sinmem: 6 pares en rango 
+PASS K3 B M_estado_sinmem: la media por par sale de las semillas 
+PASS K3 B M_estado_sinmem: 10 semillas 
+PASS K3 B M_pred_sinmem: 6 pares en rango 
+PASS K3 B M_pred_sinmem: la media por par sale de las semillas 
+PASS K3 B M_pred_sinmem: 10 semillas 
+PASS K3 B: estan todos los brazos []
+PASS K3 B: veredicto NO_IGUALA banco=NO_IGUALA
+PASS K3 B: delta e intervalo delta=-0.084238 ic=[-0.100057, -0.063669]
+PASS K3 B: techo y resolubilidad 
+PASS K3 B: mejores brazos R_ema=0.8482 M_estado=0.7640
+PASS control C2_A_misma_carga: VERDE 
+PASS control C2_B_misma_carga: VERDE 
+PASS control C3_A_etiquetas_barajadas: VERDE 
+PASS control C3_B_normal_vs_normal: VERDE 
+PASS control C5_detector_dentro_del_motor: VERDE 
+PASS control C6_brazos_distintos: VERDE 
+PASS global A: decisiva K0, NO_IGUALA banco=K0/NO_IGUALA
+PASS global B: decisiva K3, NO_IGUALA banco=K3/NO_IGUALA
+PASS piso A: no cumple (M=0.8787) 
+PASS piso B: cumple (M_pred auc=1.0000 tpr=1.0000) 
+PASS decision de producto: EL MOTOR NO ENTRA AL PRODUCTO banco=EL MOTOR NO ENTRA AL PRODUCTO
+VERIFICADOR: COINCIDE (0 fallas)
+verificar_exit=0
