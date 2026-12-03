@@ -1,0 +1,82 @@
+== 1. RECALCULO del veredicto sellado (mc = misma semilla del sello; exacto = las 46656 remuestras)
+A K0  NO_IGUALA       delta=-0.0634  ic_mc=[-0.0981,-0.0359]  ic_exacto=[-0.0985,-0.0359] -> NO_IGUALA       | sin=L(0.9421) con=M(0.8787) | banco: NO_IGUALA COINCIDE
+A K1  SIN_DECIDIR     delta=-0.0289  ic_mc=[-0.0726,-0.0177]  ic_exacto=[-0.0733,-0.0177] -> SIN_DECIDIR     | sin=R_ema(0.8792) con=M(0.8503) | banco: SIN_DECIDIR COINCIDE
+A K2  NO_IGUALA       delta=-0.1366  ic_mc=[-0.1805,-0.1005]  ic_exacto=[-0.1802,-0.1004] -> NO_IGUALA       | sin=R_ema(0.8654) con=M(0.7288) | banco: NO_IGUALA COINCIDE
+A K3  NO_IGUALA       delta=-0.1492  ic_mc=[-0.1983,-0.1090]  ic_exacto=[-0.1977,-0.1083] -> NO_IGUALA       | sin=R_ema(0.6147) con=M(0.4655) | banco: NO_IGUALA COINCIDE
+   GLOBAL A: decisiva K0 -> NO_IGUALA (exacto: NO_IGUALA) | banco: K0 NO_IGUALA COINCIDE
+B K0  IGUALA_EN_TECHO delta=+0.0000  ic_mc=[+0.0000,+0.0000]  ic_exacto=[+0.0000,+0.0000] -> IGUALA_EN_TECHO | sin=R(1.0000) con=M_pred(1.0000) | banco: IGUALA_EN_TECHO COINCIDE
+B K1  IGUALA_EN_TECHO delta=+0.0000  ic_mc=[+0.0000,+0.0000]  ic_exacto=[+0.0000,+0.0000] -> IGUALA_EN_TECHO | sin=R(1.0000) con=M_pred(1.0000) | banco: IGUALA_EN_TECHO COINCIDE
+B K2  IGUALA_EN_TECHO delta=-0.0050  ic_mc=[-0.0065,-0.0037]  ic_exacto=[-0.0065,-0.0037] -> IGUALA_EN_TECHO | sin=R_ema(1.0000) con=M_pred(0.9950) | banco: IGUALA_EN_TECHO COINCIDE
+B K3  NO_IGUALA       delta=-0.0842  ic_mc=[-0.1001,-0.0637]  ic_exacto=[-0.1000,-0.0629] -> NO_IGUALA       | sin=R_ema(0.8482) con=M_estado(0.7640) | banco: NO_IGUALA COINCIDE
+   GLOBAL B: decisiva K3 -> NO_IGUALA (exacto: NO_IGUALA) | banco: K3 NO_IGUALA COINCIDE
+   decision del banco: EL MOTOR NO ENTRA AL PRODUCTO | diferencias con mi recalculo: 0
+
+== 2. PAR POR PAR en las condiciones decisivas (entrena->prueba; cargas 0,1,2 = 1,2,3 HP)
+modo A K0  0>1    0>2    1>0    1>2    2>0    2>1   
+  R                0.9495 0.8495 0.9108 0.8172 0.8473 0.9516  media 0.8876
+  R_ema            0.9796 0.8914 0.9043 0.8000 0.9032 0.9839  media 0.9104
+  L                0.9860 0.9194 0.9656 0.9828 0.8043 0.9946  media 0.9421
+  L_ema            0.9860 0.9000 0.9075 0.9398 0.8387 0.9935  media 0.9276
+  N                0.9975 0.8881 0.9732 0.8449 0.8263 0.8938  media 0.9040
+  N_ema            0.9992 0.8263 0.9457 0.8143 0.8029 0.8882  media 0.8794
+  M                0.9847 0.8256 0.9242 0.8551 0.7608 0.9217  media 0.8787
+  M_sinmem         0.9871 0.9190 0.9473 0.9434 0.8242 0.9613  media 0.9304
+  M_baraj          0.9701 0.8171 0.8985 0.8699 0.7342 0.9113  media 0.8668
+  delta por par, mejor de cada lado elegido en cada par : -0.0145 -0.0938 -0.0490 -0.1277 -0.1425 -0.0729
+  delta por par, brazos fijos (los mejores en media)    : -0.0013 -0.0938 -0.0414 -0.1277 -0.0435 -0.0729  -> pares con delta < -0.02: 5 de 6; con delta > 0: 0
+  delta agrupado por carga de PRUEBA       : -0.0425 -0.0371 -0.1108
+  delta agrupado por carga de ENTRENAMIENTO: -0.0475 -0.0846 -0.0582
+modo B K3  0>1    0>2    1>0    1>2    2>0    2>1   
+  R                0.7392 0.7210 0.7125 0.7207 0.7187 0.7487  media 0.7268
+  R_ema            0.8324 0.8556 0.8532 0.8092 0.8662 0.8727  media 0.8482
+  L_pred           0.7793 0.7148 0.7479 0.7130 0.7586 0.7787  media 0.7487
+  M_estado         0.7567 0.7746 0.7605 0.7722 0.7605 0.7593  media 0.7640
+  M_pred           0.7756 0.7142 0.7541 0.7227 0.7575 0.7792  media 0.7506
+  M_estado_sinmem  0.6859 0.6556 0.6565 0.6501 0.6619 0.6874  media 0.6662
+  delta por par, mejor de cada lado elegido en cada par : -0.0569 -0.0810 -0.0927 -0.0370 -0.1057 -0.0934
+  delta por par, brazos fijos (los mejores en media)    : -0.0757 -0.0810 -0.0927 -0.0370 -0.1057 -0.1134  -> pares con delta < -0.02: 6 de 6; con delta > 0: 0
+  delta agrupado por carga de PRUEBA       : -0.0992 -0.0945 -0.0590
+  delta agrupado por carga de ENTRENAMIENTO: -0.0783 -0.0648 -0.1096
+
+== 3. SENSIBILIDAD (no sellada; solo para saber de que depende el veredicto)
+A K0 si M_sinmem contara como brazo con motor: SIN_DECIDIR     delta=-0.0117 ic=[-0.0330,-0.0026] con=M_sinmem(0.9304) sin=L(0.9421)
+A K1 si M_sinmem contara como brazo con motor: SIN_DECIDIR     delta=-0.0169 ic=[-0.0526,-0.0107] con=M_sinmem(0.8623) sin=R_ema(0.8792)
+A K2 si M_sinmem contara como brazo con motor: NO_IGUALA       delta=-0.1366 ic=[-0.1805,-0.1005] con=M(0.7288) sin=R_ema(0.8654)
+A K3 si M_sinmem contara como brazo con motor: NO_IGUALA       delta=-0.1492 ic=[-0.1983,-0.1090] con=M(0.4655) sin=R_ema(0.6147)
+B K0 si solo cuenta M_estado (sin el M_pred degenerado): NO_IGUALA       delta=-0.0442 ic=[-0.0811,-0.0221] sin=R(1.0000) | M_estado AUC 0.9558 TPR0 0.7202
+B K1 si solo cuenta M_estado (sin el M_pred degenerado): IGUALA_EN_TECHO delta=-0.0096 ic=[-0.0149,-0.0045] sin=R(1.0000) | M_estado AUC 0.9904 TPR0 0.8177
+B K2 si solo cuenta M_estado (sin el M_pred degenerado): SIN_DECIDIR     delta=-0.0209 ic=[-0.0235,-0.0182] sin=R_ema(1.0000) | M_estado AUC 0.9791 TPR0 0.6272
+B K3 si solo cuenta M_estado (sin el M_pred degenerado): NO_IGUALA       delta=-0.0842 ic=[-0.1024,-0.0637] sin=R_ema(0.8482) | M_estado AUC 0.7640 TPR0 0.2327
+B K0 M_pred contra su ablacion: diferencia maxima 0.00e+00 | lambda en el tope (100) en 33 de 33 ajustes
+B K1 M_pred contra su ablacion: diferencia maxima 0.00e+00 | lambda en el tope (100) en 33 de 33 ajustes
+B K2 M_pred contra su ablacion: diferencia maxima 2.63e-05 | lambda en el tope (100) en 33 de 33 ajustes
+B K3 M_pred contra su ablacion: diferencia maxima 1.05e-04 | lambda en el tope (100) en 33 de 33 ajustes
+
+== 4. LO QUE EL BANCO MIDIO Y NADIE LEYO: el umbral aprendido en la carga de entrenamiento, usado en la otra
+   (fpr = falsas alarmas sobre el normal de la carga de prueba; tpr = fallas detectadas; media de los 6 pares)
+  K0  R fpr 0.870 tpr 1.000  R_ema fpr 1.000 tpr 1.000  L_pred fpr 0.793 tpr 1.000  M_estado fpr 0.699 tpr 0.998  M_pred fpr 0.635 tpr 1.000
+  K1  R fpr 0.196 tpr 1.000  R_ema fpr 0.572 tpr 1.000  L_pred fpr 0.321 tpr 1.000  M_estado fpr 0.392 tpr 0.987  M_pred fpr 0.103 tpr 1.000
+  K2  R fpr 0.024 tpr 0.955  R_ema fpr 0.051 tpr 1.000  L_pred fpr 0.132 tpr 0.987  M_estado fpr 0.064 tpr 0.845  M_pred fpr 0.027 tpr 0.973
+  K3  R fpr 0.016 tpr 0.357  R_ema fpr 0.056 tpr 0.388  L_pred fpr 0.129 tpr 0.493  M_estado fpr 0.061 tpr 0.388  M_pred fpr 0.027 tpr 0.382
+  K0 R         fpr por par: 0.685 1.000 0.870 0.717 1.000 0.946
+  K0 R         tpr por par: 1.000 1.000 1.000 1.000 1.000 1.000
+  K0 R_ema     fpr por par: 1.000 1.000 1.000 1.000 1.000 1.000
+  K0 R_ema     tpr por par: 1.000 1.000 1.000 1.000 1.000 1.000
+  K0 M_estado  fpr por par: 0.552 0.861 0.561 0.535 0.913 0.772
+  K0 M_estado  tpr por par: 1.000 1.000 0.991 0.997 1.000 1.000
+
+== 5. dispersion entre las 10 semillas del motor (desvio estandar de M por par, K0)
+  A M         0.0273 0.1057 0.0722 0.0853 0.0867 0.0492
+  A M_sinmem  0.0098 0.0427 0.0206 0.0375 0.0429 0.0231
+  B M_estado  0.0617 0.0599 0.0570 0.0320 0.1528 0.0421
+   lambdas del modo A para L: {"L_0": 1.0, "L_1": 1.0, "L_2": 1.0}
+
+== 6. CONTROLES recalculados desde los valores crudos de K0 (umbrales del sello)
+  C2 A misma carga, por brazo (umbral 0.95): L=0.9993 L_ema=1.0000 M=1.0000 R=0.9936 R_ema=1.0000
+  C2 B misma carga R (umbral 0.99): 1.0000
+  C3 A etiquetas barajadas (tope 0.20; azar 0.10): L=0.0952 M=0.0845
+  C3 B normal contra normal (banda 0.25 a 0.75): M_pred=0.4781 R=0.4490
+  C5 dif relativa max A/B y desacuerdo: K0: 6.02e-07 / 1.03e-07 / 0.0000 K1: 6.39e-07 / 8.57e-08 / 0.0000 K2: 3.96e-07 / 7.86e-08 / 0.0000 K3: 4.83e-07 / 7.74e-08 / 0.0000
+  C6 dif media |H - H_ablacion|: K0: sinmem 0.00330 baraj 0.00165 K1: sinmem 0.00468 baraj 0.00239 K2: sinmem 0.00654 baraj 0.00410 K3: sinmem 0.00761 baraj 0.00549
+  meta: {"python": "3.12.14", "numpy": "2.4.6", "scipy": "1.18.0", "plataforma": "linux", "fecha_utc": "2026-12-01T12:31:20Z", "sklearn": "1.9.0", "md5_cabecera": "6199c45246ad48e2ff4261654f705069", "md5_datos": "verificados contra MD5-CWRU.txt"}
+FIN_AUD1

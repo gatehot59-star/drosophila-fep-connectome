@@ -1,0 +1,27 @@
+rms de referencia (98 diezmado): 0.060200 | banco: 0.06019984918584512
+== K0 (ruido -)
+  A R         replica 0.8876 | banco 0.8876 | por par 0.9495 0.8495 0.9108 0.8172 0.8473 0.9516
+  A R_ema     replica 0.9104 | banco 0.9104 | por par 0.9796 0.8914 0.9043 0.8000 0.9032 0.9839
+  A L         replica 0.9421 | banco 0.9421 | por par 0.9860 0.9194 0.9656 0.9828 0.8043 0.9946
+  A L_ema     replica 0.9276 | banco 0.9276 | por par 0.9860 0.9000 0.9075 0.9398 0.8387 0.9935
+  A M         replica 0.8866 | banco 0.8787 | por par 0.9635 0.8251 0.9280 0.8892 0.8065 0.9073
+  A M_sinmem  replica 0.9190 | banco 0.9304 | por par 0.9868 0.8906 0.9526 0.9090 0.8229 0.9519
+  A lambdas de L: [1.0, 1.0, 1.0] | fraccion de entradas en el recorte +-8: 0.0000 0.0000 0.0000
+  B R               AUC replica 1.0000 | banco 1.0000 || TPR0 replica 1.0000 | banco 1.0000 || umbral transferido: fpr 0.870 tpr 1.000
+  B R_ema           AUC replica 1.0000 | banco 1.0000 || TPR0 replica 1.0000 | banco 1.0000 || umbral transferido: fpr 1.000 tpr 1.000
+  B M_estado        AUC replica 0.8978 | banco 0.9558 || TPR0 replica 0.5875 | banco 0.7202 || umbral transferido: fpr 0.651 tpr 0.980
+  B M_estado_sinmem AUC replica 0.9407 | banco 0.9643 || TPR0 replica 0.5804 | banco 0.7517 || umbral transferido: fpr 0.271 tpr 0.947
+  B fraccion de entradas del motor en el recorte +-8: fallas 0.397 0.387 0.367 | normal de otra carga 0.000 0.001 0.003
+== K3 (ruido del_banco)
+  B R               AUC replica 0.7268 | banco 0.7268 || TPR0 replica 0.3351 | banco 0.3351 || umbral transferido: fpr 0.016 tpr 0.357
+  B R_ema           AUC replica 0.8482 | banco 0.8482 || TPR0 replica 0.3017 | banco 0.3017 || umbral transferido: fpr 0.056 tpr 0.388
+  B M_estado        AUC replica 0.7474 | banco 0.7640 || TPR0 replica 0.2013 | banco 0.2327 || umbral transferido: fpr 0.056 tpr 0.366
+  B M_estado_sinmem AUC replica 0.6739 | banco 0.6662 || TPR0 replica 0.1237 | banco 0.1352 || umbral transferido: fpr 0.015 tpr 0.152
+  B fraccion de entradas del motor en el recorte +-8: fallas 0.000 0.001 0.001 | normal de otra carga 0.000 0.000 0.000
+== K3 (ruido nuevo)
+  B R               AUC replica 0.7422 | banco 0.7268 || TPR0 replica 0.3573 | banco 0.3351 || umbral transferido: fpr 0.029 tpr 0.374
+  B R_ema           AUC replica 0.8690 | banco 0.8482 || TPR0 replica 0.3223 | banco 0.3017 || umbral transferido: fpr 0.042 tpr 0.423
+  B M_estado        AUC replica 0.7739 | banco 0.7640 || TPR0 replica 0.2602 | banco 0.2327 || umbral transferido: fpr 0.060 tpr 0.391
+  B M_estado_sinmem AUC replica 0.6863 | banco 0.6662 || TPR0 replica 0.1460 | banco 0.1352 || umbral transferido: fpr 0.020 tpr 0.184
+  B fraccion de entradas del motor en el recorte +-8: fallas 0.000 0.000 0.001 | normal de otra carga 0.000 0.000 0.000
+FIN_AUD2

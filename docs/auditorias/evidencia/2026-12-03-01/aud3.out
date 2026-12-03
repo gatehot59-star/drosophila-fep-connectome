@@ -1,0 +1,20 @@
+== 1. escala de puntajes de la regla R en K0 (aprende lo sano en una carga; umbral = maximo sobre ese registro)
+  carga 1 HP: umbral 1.79 | sano de las otras cargas: min 1.08 mediana 2.97 max 5.35 | fallas de las otras cargas: min 39.5 mediana 84.4 | desvio medio del sano entre ventanas (log10): 0.1663
+             corrimiento medio del perfil sano al cambiar de carga (log10 de energia por banda): 2HP 0.102 3HP 0.181
+  carga 2 HP: umbral 1.80 | sano de las otras cargas: min 0.99 mediana 2.17 max 5.00 | fallas de las otras cargas: min 34.2 mediana 78.8 | desvio medio del sano entre ventanas (log10): 0.1633
+             corrimiento medio del perfil sano al cambiar de carga (log10 de energia por banda): 1HP 0.102 3HP 0.110
+  carga 3 HP: umbral 1.62 | sano de las otras cargas: min 1.26 mediana 3.77 max 9.18 | fallas de las otras cargas: min 28.1 mediana 70.5 | desvio medio del sano entre ventanas (log10): 0.1578
+             corrimiento medio del perfil sano al cambiar de carga (log10 de energia por banda): 1HP 0.181 2HP 0.110
+== 2. aprender lo sano en DOS cargas y probar en la tercera (K0, sin motor)
+  prueba en 1 HP: R   falsas alarmas 0.728, fallas detectadas 1.000 (umbral 2.03; sano de prueba mediana 2.32 max 4.17; falla minima 21.2)
+                  R_ema falsas alarmas 1.000, fallas detectadas 1.000
+  prueba en 2 HP: R   falsas alarmas 0.011, fallas detectadas 1.000 (umbral 1.69; sano de prueba mediana 0.87 max 1.72; falla minima 14.9)
+                  R_ema falsas alarmas 0.011, fallas detectadas 1.000
+  prueba en 3 HP: R   falsas alarmas 0.750, fallas detectadas 1.000 (umbral 1.73; sano de prueba mediana 1.91 max 2.76; falla minima 29.6)
+                  R_ema falsas alarmas 1.000, fallas detectadas 1.000
+== 3. loteria de semillas del banco (media de los 6 pares por semilla)
+  K0 A M         por semilla: 0.852 0.915 0.844 0.851 0.910 0.962 0.896 0.833 0.799 0.925 | min 0.7995 max 0.9616 | mejor sin motor L=0.9421 | semillas a menos de 0.02: 2 de 10
+  K0 A M_sinmem  por semilla: 0.927 0.948 0.944 0.904 0.897 0.949 0.930 0.944 0.918 0.944 | min 0.8968 max 0.9493 | mejor sin motor L=0.9421 | semillas a menos de 0.02: 7 de 10
+  K3 B M_estado  por semilla: 0.680 0.710 0.789 0.804 0.799 0.665 0.750 0.838 0.885 0.721 | min 0.6646 max 0.8849 | mejor sin motor R_ema=0.8482 | semillas a menos de 0.02: 2 de 10
+  K0 B M_estado  por semilla: 0.903 0.948 0.884 0.964 0.984 0.996 0.992 0.975 1.000 0.912 | min 0.8836 max 1.0000 | mejor sin motor R=1.0000 | semillas a menos de 0.02: 4 de 10
+FIN_AUD3
