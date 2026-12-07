@@ -1,0 +1,11 @@
+verificacion post-push 2026-12-07T18:33:41Z commit 2c4e01cdcb38b3b202f698cf1a2a8096ade53006
+IGUAL | docs/agents/evidencia/2026-12-07-002-kaggle-gpu-otra-instancia/extraer.py | 81dff02f8a7de9be564f7a6b7bab74f9 | 81dff02f8a7de9be564f7a6b7bab74f9
+IGUAL | docs/agents/evidencia/2026-12-07-002-kaggle-gpu-otra-instancia/extracto_otra_instancia.txt | df57f55426550c55714b9f771c16f6cd | df57f55426550c55714b9f771c16f6cd
+IGUAL | docs/agents/evidencia/2026-12-07-002-kaggle-gpu-otra-instancia/extracto_quema.txt | abbfbdce99bd43a2078995a5e76c42e9 | abbfbdce99bd43a2078995a5e76c42e9
+IGUAL | docs/agents/evidencia/2026-12-07-002-kaggle-gpu-otra-instancia/lanzar_abraham_v2.py | 36950e479e5a65c7d94b4a222296ac2a | 36950e479e5a65c7d94b4a222296ac2a
+IGUAL | docs/agents/evidencia/2026-12-07-002-kaggle-gpu-otra-instancia/abraham_v2.log | 8128bf1e4a2a2ae0ee2298a30b940e6f | 8128bf1e4a2a2ae0ee2298a30b940e6f
+IGUAL | docs/agents/evidencia/2026-12-07-002-kaggle-gpu-otra-instancia/out_abraham_v2/sonda_gpu.json | 37a413327d2b0ea5546f4f445a8dd24c | 37a413327d2b0ea5546f4f445a8dd24c
+IGUAL | docs/agents/evidencia/2026-12-07-002-kaggle-gpu-otra-instancia/verificacion_post_push.log | 723a18d3ae1d577129323619f5666844 | 723a18d3ae1d577129323619f5666844
+EXISTE | docs/agents/KAGGLE-GPU.md | 2f73e516def1dc12b2c2e000f8969a0d0bbc2341e64738b0f8d92baa682f1332 | 3490
+EXISTE | docs/agents/respuestas/2026-12-07-002-la-otra-instancia-si-uso-la-gpu-lo-que-se-traba-es-la-cola-de-fabiomurillohot.md | 95e118f5442c6285ec576843ddbab4e7924e5ead790e583a21a0eadc0d270b03 | 5249
+RESUMEN 7 de 7 iguales; 2 de 2 sin copia local, presentes
