@@ -1,0 +1,18 @@
+verificacion post-push 2026-12-07T18:27:42Z commit 5ba66375bfdd4ffc51ebde91cfaf7cddfea0a3bc
+IGUAL | sonda_gpu.py | remoto d548d8863cadc253442280ce73c5161d | taller d548d8863cadc253442280ce73c5161d
+IGUAL | lanzar.py | remoto 46fb6be39af316e9dfbc672a86e190d6 | taller 46fb6be39af316e9dfbc672a86e190d6
+IGUAL | leer_sonda.py | remoto 5b2c8ddac28074122c8772edbc9bf4ba | taller 5b2c8ddac28074122c8772edbc9bf4ba
+IGUAL | leer_sonda_v2.py | remoto 2315c91f89996c67595db315ed9822ce | taller 2315c91f89996c67595db315ed9822ce
+IGUAL | pruebas_lector.py | remoto 2e387fcf714be0be2ee8fd60aff9dd57 | taller 2e387fcf714be0be2ee8fd60aff9dd57
+IGUAL | pruebas_lector.log | remoto c1da2c530193553d7cb4d6844f64eb92 | taller c1da2c530193553d7cb4d6844f64eb92
+IGUAL | lanzar.log | remoto ee3a67f9b2e65967c740809aea19ec9d | taller ee3a67f9b2e65967c740809aea19ec9d
+IGUAL | cuota_tardia.log | remoto fbc8680ac9a24d49994f63166f64aff1 | taller fbc8680ac9a24d49994f63166f64aff1
+IGUAL | control_taller/salida.txt | remoto a2e327a58507e4d749b9bf16779c9b96 | taller a2e327a58507e4d749b9bf16779c9b96
+IGUAL | out_fabio/sonda_gpu.json | remoto 2c32326239950a95caf29df652d8437f | taller 2c32326239950a95caf29df652d8437f
+IGUAL | out_abraham/sonda_gpu.json | remoto aca45eab6fb909eecef60787c8a0e63c | taller aca45eab6fb909eecef60787c8a0e63c
+IGUAL | fabio/kernel-metadata.json | remoto 523185d431cd686b0858d35bfbd17651 | taller 523185d431cd686b0858d35bfbd17651
+IGUAL | abraham/kernel-metadata.json | remoto 90d31b50ace3fcd3386d2e3cd5c94a4b | taller 90d31b50ace3fcd3386d2e3cd5c94a4b
+IGUAL | quema/quemar_gpu.py | remoto 859a510ac38bda430f5023bf43d6a3ae | taller 859a510ac38bda430f5023bf43d6a3ae
+IGUAL | quema/lanzar_quema.py | remoto c6e9aba527ebaba918c7e5d83d8cf481 | taller c6e9aba527ebaba918c7e5d83d8cf481
+IGUAL | quema/kernel/kernel-metadata.json | remoto fbcdbbc1f451de83377837ec9b3e26e1 | taller fbcdbbc1f451de83377837ec9b3e26e1
+RESUMEN 16 de 16 iguales

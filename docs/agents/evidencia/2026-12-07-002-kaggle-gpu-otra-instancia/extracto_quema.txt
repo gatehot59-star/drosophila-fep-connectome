@@ -1,0 +1,28 @@
+===== quema: lanzar_quema.log completo 15780 B | md5 443c201a3148800fa92669cd0690fac6
+lineas de estado: 69 | QUEUED: 69 | otras: 0
+primera: 2026-12-07T17:54:17Z OUT fabiomurillohot/quema-gpu-20261207 has status "KernelWorkerStatus.QUEUED"
+ultima: 2026-12-07T18:19:04Z OUT fabiomurillohot/quema-gpu-20261207 has status "KernelWorkerStatus.QUEUED"
+lineas que no son de estado, verbatim:
+2026-12-07T17:53:50Z INICIO pid=11663
+2026-12-07T17:53:50Z MD5_LOCAL fabiomurillohot 859a510ac38bda430f5023bf43d6a3ae
+2026-12-07T17:53:52Z CMD fabiomurillohot quota --csv rc=0 seg=2.0
+2026-12-07T17:53:52Z OUT resource,used,remaining,total,refreshAt
+GPU,0.03h,29.97h,30.00h,2026-12-12T00:00:00
+TPU,0.00h,20.00h,20.00h,2026-12-12T00:00:00
+2026-12-07T17:53:55Z CMD fabiomurillohot kernels push -p /workspace/sonda-gpu-20261207/quema/kernel --accelerator NvidiaTeslaT4 -t 600 rc=0 seg=3.3
+2026-12-07T17:53:55Z OUT Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/fabiomurillohot/quema-gpu-20261207
+2026-12-07T18:19:04Z FINAL fabiomurillohot push_fallo
+2026-12-07T18:19:06Z CMD fabiomurillohot kernels output fabiomurillohot/quema-gpu-20261207 -p /workspace/sonda-gpu-20261207/quema/out rc=0 seg=2.0
+2026-12-07T18:19:08Z CMD fabiomurillohot kernels pull fabiomurillohot/quema-gpu-20261207 -p /workspace/sonda-gpu-20261207/quema/pull rc=0 seg=1.9
+2026-12-07T18:19:08Z OUT Source code downloaded to /workspace/sonda-gpu-20261207/quema/pull/quema-gpu-20261207.py
+2026-12-07T18:19:08Z MD5_PULL fabiomurillohot quema-gpu-20261207.py 859a510ac38bda430f5023bf43d6a3ae
+2026-12-07T18:19:10Z CMD fabiomurillohot quota --csv rc=0 seg=1.7
+2026-12-07T18:19:10Z OUT resource,used,remaining,total,refreshAt
+GPU,0.03h,29.97h,30.00h,2026-12-12T00:00:00
+TPU,0.00h,20.00h,20.00h,2026-12-12T00:00:00
+2026-12-07T18:21:12Z CMD fabiomurillohot quota --csv rc=0 seg=1.9
+2026-12-07T18:21:12Z OUT resource,used,remaining,total,refreshAt
+GPU,0.03h,29.97h,30.00h,2026-12-12T00:00:00
+TPU,0.00h,20.00h,20.00h,2026-12-12T00:00:00
+2026-12-07T18:21:12Z CUOTA {"delta_h": 0.0, "serie_h": [0.03, 0.03, 0.03], "testigo_cobro": "ROJO"}
+2026-12-07T18:21:12Z FIN push_fallo

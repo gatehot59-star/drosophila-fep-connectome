@@ -1,0 +1,24 @@
+2026-12-07T18:28:39Z INICIO md5_local d548d8863cadc253442280ce73c5161d
+2026-12-07T18:28:41Z CMD quota --csv rc=0
+2026-12-07T18:28:41Z OUT resource,used,remaining,total,refreshAt
+GPU,1.53h,28.47h,30.00h,2026-12-12T00:00:00
+TPU,0.00h,20.00h,20.00h,2026-12-12T00:00:00
+2026-12-07T18:28:44Z CMD kernels push -p /workspace/sonda-gpu-20261207/abraham --accelerator NvidiaTeslaT4 -t 600 rc=0
+2026-12-07T18:28:44Z OUT Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/abrahammendieta/sonda-gpu-20261207
+2026-12-07T18:29:01Z CMD kernels status abrahammendieta/sonda-gpu-20261207 rc=0
+2026-12-07T18:29:01Z OUT abrahammendieta/sonda-gpu-20261207 has status "KernelWorkerStatus.RUNNING"
+2026-12-07T18:29:01Z PRIMER_RUNNING_seg 16.7
+2026-12-07T18:29:18Z CMD kernels status abrahammendieta/sonda-gpu-20261207 rc=0
+2026-12-07T18:29:18Z OUT abrahammendieta/sonda-gpu-20261207 has status "KernelWorkerStatus.COMPLETE"
+2026-12-07T18:29:18Z FINAL "kernelworkerstatus.complete" seg=33.5
+2026-12-07T18:29:20Z CMD kernels output abrahammendieta/sonda-gpu-20261207 -p /workspace/sonda-gpu-20261207/out_abraham_v2 rc=0
+2026-12-07T18:29:20Z OUT Output file downloaded to /workspace/sonda-gpu-20261207/out_abraham_v2/sonda_gpu.json
+Kernel log downloaded to /workspace/sonda-gpu-20261207/out_abraham_v2/sonda-gpu-20261207.log 
+2026-12-07T18:29:22Z CMD kernels pull abrahammendieta/sonda-gpu-20261207 -p /workspace/sonda-gpu-20261207/pull_abraham_v2 rc=0
+2026-12-07T18:29:22Z OUT Source code downloaded to /workspace/sonda-gpu-20261207/pull_abraham_v2/sonda-gpu-20261207.py
+2026-12-07T18:29:22Z MD5_PULL sonda-gpu-20261207.py d548d8863cadc253442280ce73c5161d
+2026-12-07T18:29:24Z CMD quota --csv rc=0
+2026-12-07T18:29:24Z OUT resource,used,remaining,total,refreshAt
+GPU,1.53h,28.47h,30.00h,2026-12-12T00:00:00
+TPU,0.00h,20.00h,20.00h,2026-12-12T00:00:00
+2026-12-07T18:29:24Z FIN

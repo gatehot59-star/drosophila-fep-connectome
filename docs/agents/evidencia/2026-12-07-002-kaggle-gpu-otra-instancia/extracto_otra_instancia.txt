@@ -1,0 +1,23 @@
+===== abrahammendieta/piloto-minimind-facturas, version de hoy (lastRunTime 2026-12-07 14:27:52)
+archivo /workspace/sonda-gpu-20261207/otra_instancia/abraham_piloto_hoy.log | 17525 B | md5 f78f86f7802c6c31c6c97b470dc4aa0d
+  GPU: Tesla T4 | torch 2.11.0+cu130
+  modo: COMPLETO | train: 2000 | test: 150 | test nuevos: 100
+  entrenamiento s0: 136 s, código 0
+  entrenamiento s1: 130 s, código 0
+  entrenamiento s2: 131 s, código 0
+  entrenamiento shuffle: 130 s, código 0
+===== abrahammendieta/piloto-minimind-facturas, bajado 2026-12-07T02:25Z
+archivo /workspace/pilot-minimind/out-gpu-mendieta/piloto-minimind-facturas.log | 6209 B | md5 1b0c9faf593d706e31e2c183b543e662
+  GPU: Tesla T4 | torch 2.11.0+cu130
+  modo: SMOKE | train: 64 | test: 6 | test nuevos: 6
+  entrenamiento s0: 17 s, código 0
+===== fabiomurillohot/piloto-minimind-facturas, bajado 2026-12-07T02:25Z
+archivo /workspace/pilot-minimind/out-gpu-fabio/piloto-minimind-facturas.log | 6201 B | md5 035193708fc6c8edd6ebf332ec042a20
+  GPU: Tesla T4 | torch 2.11.0+cu130
+  modo: SMOKE | train: 64 | test: 6 | test nuevos: 6
+  entrenamiento s0: 18 s, código 0
+===== fabiomurillohot/piloto-minimind-cpu, bajado 2026-12-06T19:25Z
+archivo /workspace/pilot-minimind/out-cpu/piloto-minimind-cpu.log | 6245 B | md5 52f63516b23e742a770de2540ef9d762
+  dispositivo: cpu | torch 2.11.0+cpu
+  modo: SMOKE | train: 64 | test: 6 | test nuevos: 6
+  entrenamiento s0: 121 s, código 0
