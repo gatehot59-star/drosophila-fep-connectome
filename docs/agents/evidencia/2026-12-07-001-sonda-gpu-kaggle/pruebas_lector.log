@@ -1,0 +1,13 @@
+PASS | v2 verde: fuente con nombre de slug, control por stdout | esperado PASA | obtenido PASA
+PASS | v2 rojo: fuente distinta | esperado NO_PASA | obtenido NO_PASA
+PASS | v2 rojo: la cuota no se movio | esperado NO_PASA | obtenido NO_PASA
+PASS | v2 rojo: tflops de CPU | esperado NO_PASA | obtenido NO_PASA
+PASS | v2 rojo: sin cuda | esperado NO_PASA | obtenido NO_PASA
+PASS | v2 invalido: el control del taller dice GPU | esperado INVALIDO_sin_control_rojo | obtenido INVALIDO_sin_control_rojo
+PASS | v2 invalido: no hay control | esperado INVALIDO_sin_control_rojo | obtenido INVALIDO_sin_control_rojo
+PASS | v2 verde: control como archivo | esperado PASA | obtenido PASA
+PASS | v1 falso rojo: no ve la fuente con nombre de slug | esperado NO_PASA | obtenido NO_PASA
+PASS | v1 falso rojo: no lee el control por stdout | esperado INVALIDO_sin_control_rojo | obtenido INVALIDO_sin_control_rojo
+PASS | v1 verde con los nombres que suponia | esperado PASA | obtenido PASA
+RESUMEN 11 de 11 PASS
+rc=0 seg=0.9

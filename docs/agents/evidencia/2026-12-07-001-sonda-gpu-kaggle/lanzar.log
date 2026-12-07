@@ -1,0 +1,60 @@
+2026-12-07T17:46:29Z INICIO pid=11563
+2026-12-07T17:46:29Z MD5_LOCAL fabiomurillohot d548d8863cadc253442280ce73c5161d
+2026-12-07T17:46:31Z CMD fabiomurillohot quota --csv rc=0 seg=2.6
+2026-12-07T17:46:31Z OUT resource,used,remaining,total,refreshAt
+GPU,0.03h,29.97h,30.00h,2026-12-12T00:00:00
+TPU,0.00h,20.00h,20.00h,2026-12-12T00:00:00
+2026-12-07T17:46:31Z MD5_LOCAL abrahammendieta d548d8863cadc253442280ce73c5161d
+2026-12-07T17:46:35Z CMD abrahammendieta quota --csv rc=0 seg=3.7
+2026-12-07T17:46:35Z OUT resource,used,remaining,total,refreshAt
+GPU,1.52h,28.48h,30.00h,2026-12-12T00:00:00
+TPU,0.00h,20.00h,20.00h,2026-12-12T00:00:00
+2026-12-07T17:46:38Z CMD fabiomurillohot kernels status fabiomurillohot/piloto-minimind-facturas rc=0 seg=2.9
+2026-12-07T17:46:38Z OUT fabiomurillohot/piloto-minimind-facturas has status "KernelWorkerStatus.COMPLETE"
+2026-12-07T17:46:41Z CMD abrahammendieta kernels status abrahammendieta/piloto-minimind-facturas rc=0 seg=3.0
+2026-12-07T17:46:41Z OUT abrahammendieta/piloto-minimind-facturas has status "KernelWorkerStatus.COMPLETE"
+2026-12-07T17:46:44Z CMD abrahammendieta kernels status abrahammendieta/notebook9a4f1eeb31 rc=1 seg=2.7
+2026-12-07T17:46:44Z ERR 404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus
+2026-12-07T17:46:47Z CMD fabiomurillohot kernels push -p /workspace/sonda-gpu-20261207/fabio --accelerator NvidiaTeslaT4 -t 600 rc=0 seg=3.5
+2026-12-07T17:46:47Z OUT Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/fabiomurillohot/sonda-gpu-20261207
+2026-12-07T17:46:50Z CMD abrahammendieta kernels push -p /workspace/sonda-gpu-20261207/abraham --accelerator NvidiaTeslaT4 -t 600 rc=0 seg=3.2
+2026-12-07T17:46:50Z OUT Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/abrahammendieta/sonda-gpu-20261207
+2026-12-07T17:47:12Z CMD fabiomurillohot kernels status fabiomurillohot/sonda-gpu-20261207 rc=0 seg=2.1
+2026-12-07T17:47:12Z OUT fabiomurillohot/sonda-gpu-20261207 has status "KernelWorkerStatus.RUNNING"
+2026-12-07T17:47:14Z CMD abrahammendieta kernels status abrahammendieta/sonda-gpu-20261207 rc=0 seg=2.0
+2026-12-07T17:47:14Z OUT abrahammendieta/sonda-gpu-20261207 has status "KernelWorkerStatus.RUNNING"
+2026-12-07T17:47:37Z CMD fabiomurillohot kernels status fabiomurillohot/sonda-gpu-20261207 rc=0 seg=2.1
+2026-12-07T17:47:37Z OUT fabiomurillohot/sonda-gpu-20261207 has status "KernelWorkerStatus.COMPLETE"
+2026-12-07T17:47:37Z FINAL fabiomurillohot "kernelworkerstatus.complete" seg_desde_push=46.1
+2026-12-07T17:47:39Z CMD abrahammendieta kernels status abrahammendieta/sonda-gpu-20261207 rc=0 seg=2.0
+2026-12-07T17:47:39Z OUT abrahammendieta/sonda-gpu-20261207 has status "KernelWorkerStatus.COMPLETE"
+2026-12-07T17:47:39Z FINAL abrahammendieta "kernelworkerstatus.complete" seg_desde_push=48.2
+2026-12-07T17:47:41Z CMD fabiomurillohot kernels output fabiomurillohot/sonda-gpu-20261207 -p /workspace/sonda-gpu-20261207/out_fabio rc=0 seg=2.7
+2026-12-07T17:47:41Z OUT Output file downloaded to /workspace/sonda-gpu-20261207/out_fabio/sonda_gpu.json
+Kernel log downloaded to /workspace/sonda-gpu-20261207/out_fabio/sonda-gpu-20261207.log
+2026-12-07T17:47:43Z CMD fabiomurillohot kernels pull fabiomurillohot/sonda-gpu-20261207 -p /workspace/sonda-gpu-20261207/pull_fabio rc=0 seg=2.0
+2026-12-07T17:47:43Z OUT Source code downloaded to /workspace/sonda-gpu-20261207/pull_fabio/sonda-gpu-20261207.py
+2026-12-07T17:47:43Z MD5_PULL fabiomurillohot sonda-gpu-20261207.py d548d8863cadc253442280ce73c5161d
+2026-12-07T17:47:45Z CMD fabiomurillohot quota --csv rc=0 seg=1.7
+2026-12-07T17:47:45Z OUT resource,used,remaining,total,refreshAt
+GPU,0.03h,29.97h,30.00h,2026-12-12T00:00:00
+TPU,0.00h,20.00h,20.00h,2026-12-12T00:00:00
+2026-12-07T17:47:47Z CMD abrahammendieta kernels output abrahammendieta/sonda-gpu-20261207 -p /workspace/sonda-gpu-20261207/out_abraham rc=0 seg=2.5
+2026-12-07T17:47:47Z OUT Output file downloaded to /workspace/sonda-gpu-20261207/out_abraham/sonda_gpu.json
+Kernel log downloaded to /workspace/sonda-gpu-20261207/out_abraham/sonda-gpu-20261207.log
+2026-12-07T17:47:49Z CMD abrahammendieta kernels pull abrahammendieta/sonda-gpu-20261207 -p /workspace/sonda-gpu-20261207/pull_abraham rc=0 seg=1.8
+2026-12-07T17:47:49Z OUT Source code downloaded to /workspace/sonda-gpu-20261207/pull_abraham/sonda-gpu-20261207.py
+2026-12-07T17:47:49Z MD5_PULL abrahammendieta sonda-gpu-20261207.py d548d8863cadc253442280ce73c5161d
+2026-12-07T17:47:51Z CMD abrahammendieta quota --csv rc=0 seg=1.7
+2026-12-07T17:47:51Z OUT resource,used,remaining,total,refreshAt
+GPU,1.53h,28.47h,30.00h,2026-12-12T00:00:00
+TPU,0.00h,20.00h,20.00h,2026-12-12T00:00:00
+2026-12-07T17:49:53Z CMD fabiomurillohot quota --csv rc=0 seg=1.7
+2026-12-07T17:49:53Z OUT resource,used,remaining,total,refreshAt
+GPU,0.03h,29.97h,30.00h,2026-12-12T00:00:00
+TPU,0.00h,20.00h,20.00h,2026-12-12T00:00:00
+2026-12-07T17:49:54Z CMD abrahammendieta quota --csv rc=0 seg=1.7
+2026-12-07T17:49:54Z OUT resource,used,remaining,total,refreshAt
+GPU,1.53h,28.47h,30.00h,2026-12-12T00:00:00
+TPU,0.00h,20.00h,20.00h,2026-12-12T00:00:00
+2026-12-07T17:49:54Z FIN {"abrahammendieta": "\"kernelworkerstatus.complete\"", "fabiomurillohot": "\"kernelworkerstatus.complete\""} pendientes=

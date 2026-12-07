@@ -1,0 +1,8 @@
+----- nvidia-smi completo
+FileNotFoundError(2, 'No such file or directory')
+SONDA_JSON {"cpus": 2, "cuda_disponible": false, "cupy_exc": "ModuleNotFoundError(\"No module named 'cupy'\")", "n_gpu": 0, "nvidia_smi": "", "nvidia_smi_err": "FileNotFoundError(2, 'No such file or directory')", "nvidia_smi_rc": null, "plataforma": "Linux-4.19.0-27-amd64-x86_64-with-glibc2.41", "python": "3.12.14", "ram_total_gib": 7.62, "seg_total": 12.12, "torch": "2.14.1+cu130", "torch_cuda": "13.0", "utc_inicio": "2026-12-07T17:46:29Z", "veredicto": "SIN_GPU_USABLE"}
+Traceback (most recent call last):
+  File "/workspace/sonda-gpu-20261207/sonda_gpu.py", line 107, in <module>
+    with open(os.path.join(destino, 'sonda_gpu.json'), 'w') as fh:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/kaggle/working/sonda_gpu.json'
